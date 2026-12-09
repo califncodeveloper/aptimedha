@@ -87,7 +87,7 @@
 
             {{-- Main Guide Body --}}
             <article class="bg-white rounded-2xl border border-gray-200/90 shadow-2xs p-6 sm:p-10 text-[#243247]">
-                <div class="prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4
+                <div class="blog-article-content prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4
                             prose-headings:text-[#153B70] prose-headings:font-black
                             prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-3
                             prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-2
@@ -101,7 +101,8 @@
                             prose-th:bg-gray-50 prose-th:p-3 prose-th:text-xs prose-th:font-bold prose-th:text-[#153B70] prose-th:border-b prose-th:border-gray-200
                             prose-td:p-3 prose-td:text-xs prose-td:border-b prose-td:border-gray-100
                             prose-img:rounded-xl prose-img:shadow-2xs prose-img:border prose-img:border-gray-200 prose-img:my-6">
-                    {!! $guide->content !!}
+                    {{-- Wrap tables so they get bordered, scrollable styling on mobile --}}
+                    {!! preg_replace('/(?:<div\s+[^>]*class=["\'][^"\']*\bblog-table-container\b[^"\']*["\'][^>]*>\s*)?(<table\b[^>]*>.*?<\/table>)(?:\s*<\/div>)?/is', '<div class="blog-table-container overflow-x-auto">$1</div>', $guide->content) !!}
                 </div>
             </article>
 
@@ -114,7 +115,7 @@
                             <h3 class="text-lg sm:text-xl font-bold text-[#153B70]">Practice Relevant MCQ Topics</h3>
                         </div>
                         <a href="{{ route('categories.index') }}" class="text-xs font-bold text-[#087F82] hover:underline flex items-center">
-                            Browse All Categories &rarr;
+                            Browse All Subjects &rarr;
                         </a>
                     </div>
                     <p class="text-xs sm:text-sm text-gray-600">

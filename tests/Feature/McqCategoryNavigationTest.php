@@ -65,7 +65,7 @@ class McqCategoryNavigationTest extends TestCase
         $response->assertSee('Arithmetic Aptitude');
         $response->assertSee('Logical Reasoning');
         $response->assertSee('Programming Concepts');
-        $response->assertSee('MCQ Categories');
+        $response->assertSee('MCQ Subjects');
         $response->assertSee('Tracks');
     }
 

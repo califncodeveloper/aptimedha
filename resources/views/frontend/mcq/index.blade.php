@@ -175,7 +175,7 @@
                                     <i data-lucide="layout-grid" class="w-4 h-4"></i>
                                 </div>
                                 <div>
-                                    <h2 class="text-sm font-extrabold text-[#153B70] leading-tight">MCQ Categories</h2>
+                                    <h2 class="text-sm font-extrabold text-[#153B70] leading-tight">MCQ Subjects</h2>
                                     <p class="text-[11px] text-gray-500">Explore topics & practice</p>
                                 </div>
                             </div>
@@ -189,7 +189,7 @@
                             <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-2.5"></i>
                             <input type="text"
                                    x-model="filterQuery"
-                                   placeholder="Filter categories or topics..."
+                                   placeholder="Filter subjects or topics..."
                                    class="w-full pl-8 pr-7 py-1.5 text-xs bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#087F82] focus:ring-2 focus:ring-[#087F82]/15 text-[#243247] placeholder-gray-400 transition-all">
                             <button type="button"
                                     x-show="filterQuery"

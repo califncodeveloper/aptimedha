@@ -460,7 +460,7 @@
                     <p class="text-sm text-gray-600 mt-1">Practice verified multiple-choice questions categorized by curriculum domains.</p>
                 </div>
                 <a href="{{ route('categories.index') }}" class="text-xs font-bold text-[#087F82] hover:underline flex items-center">
-                    Browse All MCQ Categories &rarr;
+                    Browse All MCQ Subjects &rarr;
                 </a>
             </div>
 

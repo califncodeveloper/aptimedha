@@ -84,8 +84,9 @@
 
             {{-- Guide Content Body --}}
             <article class="bg-white rounded-2xl border border-gray-200/90 shadow-2xs p-6 sm:p-10 text-[#243247]">
-                <div class="prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4 prose-headings:text-[#153B70] prose-a:text-[#087F82] prose-strong:text-[#153B70]">
-                    {!! $guide->content !!}
+                <div class="blog-article-content prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4 prose-headings:text-[#153B70] prose-a:text-[#087F82] prose-strong:text-[#153B70]">
+                    {{-- Wrap tables so they get bordered, scrollable styling on mobile --}}
+                    {!! preg_replace('/(?:<div\s+[^>]*class=["\'][^"\']*\bblog-table-container\b[^"\']*["\'][^>]*>\s*)?(<table\b[^>]*>.*?<\/table>)(?:\s*<\/div>)?/is', '<div class="blog-table-container overflow-x-auto">$1</div>', $guide->content) !!}
                 </div>
             </article>
 

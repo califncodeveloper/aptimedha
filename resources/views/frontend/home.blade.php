@@ -339,7 +339,7 @@
                     </p>
                 </div>
                 <a href="{{ route('categories.index') }}" class="inline-flex items-center text-sm font-bold text-[#087F82] hover:text-[#066668] transition-colors group">
-                    <span>Browse All Categories</span>
+                    <span>Browse All Subjects</span>
                     <span class="inline-block transition-transform duration-200 group-hover:translate-x-1 ml-1">&rarr;</span>
                 </a>
             </div>
@@ -376,7 +376,7 @@
                 @empty
                     <div class="col-span-3 py-12 text-center text-gray-400 bg-white rounded-2xl border border-gray-200">
                         <i data-lucide="folder-tree" class="w-8 h-8 mx-auto mb-2 text-gray-300"></i>
-                        <p class="text-sm font-bold text-gray-600">Categories are being organized</p>
+                        <p class="text-sm font-bold text-gray-600">Subjects are being organized</p>
                         <p class="text-xs text-gray-400 mt-0.5">Please check back shortly.</p>
                     </div>
                 @endforelse
