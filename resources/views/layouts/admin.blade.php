@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
+    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
@@ -136,6 +137,8 @@
                     <i data-lucide="external-link" class="w-4 h-4"></i>
                     <span>View Site</span>
                 </a>
+
+                <x-theme-toggle class="text-gray-500 hover:text-[#153B70] hover:bg-gray-100" />
 
                 {{-- Admin User Dropdown --}}
                 <div x-data="{ open: false }" class="relative">

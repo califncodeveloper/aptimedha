@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
+    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
@@ -44,6 +45,9 @@
                     <a href="{{ route('blog.index') }}" class="px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors">Blog</a>
                 </nav>
 
+                <div class="flex items-center gap-2">
+                <x-theme-toggle class="text-white/90 hover:text-white hover:bg-white/10" />
+
                 {{-- User Dropdown --}}
                 <div class="hidden md:block" x-data="{ open: false }">
                     <button @click="open = !open" class="flex items-center space-x-2 text-white/90 hover:text-white transition-colors">
@@ -72,6 +76,7 @@
                     <i x-show="!mobileMenu" data-lucide="menu" class="w-6 h-6"></i>
                     <i x-show="mobileMenu" data-lucide="x" class="w-6 h-6" x-cloak></i>
                 </button>
+                </div>
             </div>
         </div>
 

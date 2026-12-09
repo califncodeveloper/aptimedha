@@ -290,4 +290,15 @@ class PublicBlogAndCmsTest extends TestCase
         $this->assertStringContainsString('Read Aloud', $html);
         $this->assertStringContainsString('data-read-aloud class="blog-article-content', $html);
     }
+
+    public function test_pages_include_dark_mode_toggle_and_early_theme_script(): void
+    {
+        $html = $this->get(route('blog.index'))->assertOk()->getContent();
+
+        $this->assertStringContainsString("localStorage.getItem('theme') === 'dark'", $html);
+        $this->assertStringContainsString('aria-label="Toggle dark mode"', $html);
+
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()->assertSee('aria-label="Toggle dark mode"', false);
+    }
 }

@@ -446,3 +446,263 @@
     }
 }
 
+
+/*
+|--------------------------------------------------------------------------
+| Dark Mode
+|--------------------------------------------------------------------------
+| Enabled by the "dark" class on <html>, set by <x-theme-toggle> and stored
+| in localStorage. Light mode is unchanged. The client palette is kept, with
+| navy/teal text brightened so it stays readable on dark surfaces.
+| The utility overrides below cover the colour classes used in the views;
+| when adding a new light colour class to a view, add its dark equivalent here.
+*/
+html.dark {
+    color-scheme: dark;
+}
+
+@layer base {
+    :where(html.dark) body {
+        background-color: #0B1220;
+        color: #E2E8F0;
+    }
+
+    :where(html.dark) :is(h1, h2, h3, h4, h5, h6) {
+        color: #93B8EE;
+    }
+}
+
+@layer utilities {
+    :where(html.dark) .glass-card { background: rgba(17, 26, 43, 0.92); border-color: rgba(51, 65, 85, 0.8); }
+    :where(html.dark) .badge-teal { color: #3DC6C9; }
+    :where(html.dark) .badge-navy { color: #93B8EE; background-color: rgba(147, 184, 238, 0.12); border-color: rgba(147, 184, 238, 0.25); }
+    :where(html.dark) .bg-grid-pattern { background-image: radial-gradient(rgba(147, 184, 238, 0.08) 1px, transparent 1px); }
+    :where(html.dark) :is(.scrollbar-thin, .custom-scrollbar) { scrollbar-color: #334155 transparent; }
+    :where(html.dark) :is(.scrollbar-thin, .custom-scrollbar)::-webkit-scrollbar-thumb { background: #334155; }
+    :where(html.dark) header.navbar-shrunk { border-color: #273449; }
+}
+
+/* Dark-mode tables inside blog and placement content */
+html.dark .blog-article-content .blog-table-container { border-color: #273449; background-color: #111A2B; scrollbar-color: #334155 transparent; }
+html.dark .blog-article-content .blog-table-container::-webkit-scrollbar-track { background: #0B1220; }
+html.dark .blog-article-content .blog-table-container::-webkit-scrollbar-thumb { background-color: #334155; }
+html.dark .blog-article-content table { color: #E2E8F0; background-color: #111A2B; }
+html.dark .blog-article-content table th,
+html.dark .blog-article-content table td { border-color: #273449; color: #E2E8F0; }
+html.dark .blog-article-content table th { background-color: #172135; color: #93B8EE; }
+html.dark .blog-article-content table tr:nth-child(odd) { background-color: #111A2B; }
+html.dark .blog-article-content table tr:nth-child(even) { background-color: #141E31; }
+html.dark .blog-article-content table tr:hover { background-color: #1E293B; }
+html.dark .blog-article-content table caption { background-color: #172135; color: #9CA9BB; border-color: #273449; }
+
+/* The logo artwork is navy on white: keep a white plate behind it on dark backgrounds */
+html.dark div:has(> img[src*="aptimedha-logo"]) { background-color: #FFFFFF; border-radius: 0.75rem; }
+html.dark div:has(> img[src*="aptimedha-logo"]):not(.bg-white) { padding: 0.25rem 0.625rem; }
+
+/* Dark-mode equivalents of the light colour utilities used in the views */
+@layer utilities {
+    :where(html.dark) .bg-\[\#F7F9FC\] { background-color: #0B1220; }
+    :where(html.dark) .bg-\[\#F7F9FC\]\/60 { background-color: color-mix(in oklab, #0B1220 60%, transparent); }
+    :where(html.dark) .bg-amber-100 { background-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 20%, #111A2B); }
+    :where(html.dark) .bg-amber-50 { background-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 12%, #111A2B); }
+    :where(html.dark) .bg-amber-50\/50 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-amber-500, #f59e0b) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .bg-blue-100 { background-color: color-mix(in oklab, var(--color-blue-500, #3b82f6) 20%, #111A2B); }
+    :where(html.dark) .bg-blue-50 { background-color: color-mix(in oklab, var(--color-blue-500, #3b82f6) 12%, #111A2B); }
+    :where(html.dark) .bg-blue-50\/70 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500, #3b82f6) 12%, #111A2B) 70%, transparent); }
+    :where(html.dark) .bg-emerald-100 { background-color: color-mix(in oklab, var(--color-emerald-500, #10b981) 20%, #111A2B); }
+    :where(html.dark) .bg-emerald-50 { background-color: color-mix(in oklab, var(--color-emerald-500, #10b981) 12%, #111A2B); }
+    :where(html.dark) .bg-emerald-50\/50 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500, #10b981) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .bg-emerald-50\/60 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500, #10b981) 12%, #111A2B) 60%, transparent); }
+    :where(html.dark) .bg-emerald-50\/70 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500, #10b981) 12%, #111A2B) 70%, transparent); }
+    :where(html.dark) .bg-emerald-50\/90 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500, #10b981) 12%, #111A2B) 90%, transparent); }
+    :where(html.dark) .bg-gray-100 { background-color: #1E293B; }
+    :where(html.dark) .bg-gray-200 { background-color: #273449; }
+    :where(html.dark) .bg-gray-300 { background-color: #334155; }
+    :where(html.dark) .bg-gray-400 { background-color: #475569; }
+    :where(html.dark) .bg-gray-50 { background-color: #172135; }
+    :where(html.dark) .bg-gray-50\/50 { background-color: color-mix(in oklab, #172135 50%, transparent); }
+    :where(html.dark) .bg-gray-50\/60 { background-color: color-mix(in oklab, #172135 60%, transparent); }
+    :where(html.dark) .bg-gray-50\/70 { background-color: color-mix(in oklab, #172135 70%, transparent); }
+    :where(html.dark) .bg-gray-50\/75 { background-color: color-mix(in oklab, #172135 75%, transparent); }
+    :where(html.dark) .bg-gray-50\/80 { background-color: color-mix(in oklab, #172135 80%, transparent); }
+    :where(html.dark) .bg-green-100 { background-color: color-mix(in oklab, var(--color-green-500, #22c55e) 20%, #111A2B); }
+    :where(html.dark) .bg-green-50 { background-color: color-mix(in oklab, var(--color-green-500, #22c55e) 12%, #111A2B); }
+    :where(html.dark) .bg-indigo-100 { background-color: color-mix(in oklab, var(--color-indigo-500, #6366f1) 20%, #111A2B); }
+    :where(html.dark) .bg-indigo-50 { background-color: color-mix(in oklab, var(--color-indigo-500, #6366f1) 12%, #111A2B); }
+    :where(html.dark) .bg-purple-100 { background-color: color-mix(in oklab, var(--color-purple-500, #a855f7) 20%, #111A2B); }
+    :where(html.dark) .bg-purple-50 { background-color: color-mix(in oklab, var(--color-purple-500, #a855f7) 12%, #111A2B); }
+    :where(html.dark) .bg-purple-50\/50 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-purple-500, #a855f7) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .bg-red-100 { background-color: color-mix(in oklab, var(--color-red-500, #ef4444) 20%, #111A2B); }
+    :where(html.dark) .bg-red-50 { background-color: color-mix(in oklab, var(--color-red-500, #ef4444) 12%, #111A2B); }
+    :where(html.dark) .bg-red-50\/50 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-red-500, #ef4444) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .bg-rose-100 { background-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 20%, #111A2B); }
+    :where(html.dark) .bg-rose-50 { background-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 12%, #111A2B); }
+    :where(html.dark) .bg-rose-50\/70 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-rose-500, #f43f5e) 12%, #111A2B) 70%, transparent); }
+    :where(html.dark) .bg-slate-100 { background-color: #1E293B; }
+    :where(html.dark) .bg-slate-50\/80 { background-color: color-mix(in oklab, #172135 80%, transparent); }
+    :where(html.dark) .bg-teal-100 { background-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 20%, #111A2B); }
+    :where(html.dark) .bg-teal-50 { background-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B); }
+    :where(html.dark) .bg-teal-50\/20 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 20%, transparent); }
+    :where(html.dark) .bg-teal-50\/30 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 30%, transparent); }
+    :where(html.dark) .bg-teal-50\/40 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 40%, transparent); }
+    :where(html.dark) .bg-teal-50\/50 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .bg-teal-50\/60 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 60%, transparent); }
+    :where(html.dark) .bg-teal-50\/80 { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 80%, transparent); }
+    :where(html.dark) .bg-white { background-color: #111A2B; }
+    :where(html.dark) .bg-white\/10 { background-color: color-mix(in oklab, #111A2B 10%, transparent); }
+    :where(html.dark) .bg-white\/15 { background-color: color-mix(in oklab, #111A2B 15%, transparent); }
+    :where(html.dark) .bg-white\/20 { background-color: color-mix(in oklab, #111A2B 20%, transparent); }
+    :where(html.dark) .bg-white\/25 { background-color: color-mix(in oklab, #111A2B 25%, transparent); }
+    :where(html.dark) .bg-white\/40 { background-color: color-mix(in oklab, #111A2B 40%, transparent); }
+    :where(html.dark) .bg-white\/70 { background-color: color-mix(in oklab, #111A2B 70%, transparent); }
+    :where(html.dark) .bg-white\/95 { background-color: color-mix(in oklab, #111A2B 95%, transparent); }
+    :where(html.dark) .bg-white\/98 { background-color: color-mix(in oklab, #111A2B 98%, transparent); }
+    :where(html.dark) .bg-yellow-100 { background-color: color-mix(in oklab, var(--color-yellow-500, #eab308) 20%, #111A2B); }
+    :where(html.dark) .bg-yellow-50 { background-color: color-mix(in oklab, var(--color-yellow-500, #eab308) 12%, #111A2B); }
+    :where(html.dark) .border-amber-100 { border-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 25%, #111A2B); }
+    :where(html.dark) .border-amber-200 { border-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 35%, #111A2B); }
+    :where(html.dark) .border-amber-300 { border-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 45%, #111A2B); }
+    :where(html.dark) .border-blue-100 { border-color: color-mix(in oklab, var(--color-blue-500, #3b82f6) 25%, #111A2B); }
+    :where(html.dark) .border-blue-200 { border-color: color-mix(in oklab, var(--color-blue-500, #3b82f6) 35%, #111A2B); }
+    :where(html.dark) .border-blue-200\/80 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500, #3b82f6) 35%, #111A2B) 80%, transparent); }
+    :where(html.dark) .border-emerald-100 { border-color: color-mix(in oklab, var(--color-emerald-500, #10b981) 25%, #111A2B); }
+    :where(html.dark) .border-emerald-200 { border-color: color-mix(in oklab, var(--color-emerald-500, #10b981) 35%, #111A2B); }
+    :where(html.dark) .border-emerald-200\/70 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500, #10b981) 35%, #111A2B) 70%, transparent); }
+    :where(html.dark) .border-gray-100 { border-color: #1E293B; }
+    :where(html.dark) .border-gray-200 { border-color: #273449; }
+    :where(html.dark) .border-gray-200\/60 { border-color: color-mix(in oklab, #273449 60%, transparent); }
+    :where(html.dark) .border-gray-200\/70 { border-color: color-mix(in oklab, #273449 70%, transparent); }
+    :where(html.dark) .border-gray-200\/80 { border-color: color-mix(in oklab, #273449 80%, transparent); }
+    :where(html.dark) .border-gray-200\/90 { border-color: color-mix(in oklab, #273449 90%, transparent); }
+    :where(html.dark) .border-gray-300 { border-color: #334155; }
+    :where(html.dark) .border-gray-50 { border-color: #1A2436; }
+    :where(html.dark) .border-green-200 { border-color: color-mix(in oklab, var(--color-green-500, #22c55e) 35%, #111A2B); }
+    :where(html.dark) .border-indigo-200 { border-color: color-mix(in oklab, var(--color-indigo-500, #6366f1) 35%, #111A2B); }
+    :where(html.dark) .border-purple-100 { border-color: color-mix(in oklab, var(--color-purple-500, #a855f7) 25%, #111A2B); }
+    :where(html.dark) .border-purple-200 { border-color: color-mix(in oklab, var(--color-purple-500, #a855f7) 35%, #111A2B); }
+    :where(html.dark) .border-red-100 { border-color: color-mix(in oklab, var(--color-red-500, #ef4444) 25%, #111A2B); }
+    :where(html.dark) .border-red-200 { border-color: color-mix(in oklab, var(--color-red-500, #ef4444) 35%, #111A2B); }
+    :where(html.dark) .border-rose-200 { border-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 35%, #111A2B); }
+    :where(html.dark) .border-rose-300 { border-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 45%, #111A2B); }
+    :where(html.dark) .border-teal-100 { border-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 25%, #111A2B); }
+    :where(html.dark) .border-teal-200 { border-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B); }
+    :where(html.dark) .border-teal-200\/50 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B) 50%, transparent); }
+    :where(html.dark) .border-teal-200\/60 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B) 60%, transparent); }
+    :where(html.dark) .border-teal-200\/70 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B) 70%, transparent); }
+    :where(html.dark) .border-teal-200\/80 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B) 80%, transparent); }
+    :where(html.dark) .border-teal-200\/90 { border-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 35%, #111A2B) 90%, transparent); }
+    :where(html.dark) .border-yellow-200 { border-color: color-mix(in oklab, var(--color-yellow-500, #eab308) 35%, #111A2B); }
+    :where(html.dark) .divide-gray-100 > :not(:last-child) { border-color: #1E293B; }
+    :where(html.dark) .divide-gray-200 > :not(:last-child) { border-color: #273449; }
+    :where(html.dark) .from-blue-50 { --tw-gradient-from: color-mix(in oklab, var(--color-blue-500, #3b82f6) 12%, #111A2B); }
+    :where(html.dark) .from-gray-50 { --tw-gradient-from: #172135; }
+    :where(html.dark) .from-teal-50 { --tw-gradient-from: color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B); }
+    :where(html.dark) .from-white { --tw-gradient-from: #111A2B; }
+    :where(html.dark) .placeholder-gray-400::placeholder { color: #8B9AB0; }
+    :where(html.dark) .text-\[\#087F82\] { color: #3DC6C9; }
+    :where(html.dark) .text-\[\#153B70\] { color: #93B8EE; }
+    :where(html.dark) .text-\[\#243247\] { color: #E2E8F0; }
+    :where(html.dark) .text-\[\#243247\]\/70 { color: color-mix(in oklab, #E2E8F0 70%, transparent); }
+    :where(html.dark) .text-\[\#243247\]\/75 { color: color-mix(in oklab, #E2E8F0 75%, transparent); }
+    :where(html.dark) .text-\[\#243247\]\/80 { color: color-mix(in oklab, #E2E8F0 80%, transparent); }
+    :where(html.dark) .text-\[\#243247\]\/85 { color: color-mix(in oklab, #E2E8F0 85%, transparent); }
+    :where(html.dark) .text-\[\#243247\]\/90 { color: color-mix(in oklab, #E2E8F0 90%, transparent); }
+    :where(html.dark) .text-amber-600 { color: var(--color-amber-400, #fbbf24); }
+    :where(html.dark) .text-amber-700 { color: var(--color-amber-300, #fcd34d); }
+    :where(html.dark) .text-amber-800 { color: var(--color-amber-300, #fcd34d); }
+    :where(html.dark) .text-amber-900 { color: var(--color-amber-200, #fde68a); }
+    :where(html.dark) .text-amber-950 { color: var(--color-amber-200, #fde68a); }
+    :where(html.dark) .text-blue-700 { color: var(--color-blue-300, #93c5fd); }
+    :where(html.dark) .text-blue-800 { color: var(--color-blue-300, #93c5fd); }
+    :where(html.dark) .text-emerald-600 { color: var(--color-emerald-400, #34d399); }
+    :where(html.dark) .text-emerald-700 { color: var(--color-emerald-300, #6ee7b7); }
+    :where(html.dark) .text-emerald-800 { color: var(--color-emerald-300, #6ee7b7); }
+    :where(html.dark) .text-emerald-900 { color: var(--color-emerald-200, #a7f3d0); }
+    :where(html.dark) .text-emerald-950 { color: var(--color-emerald-200, #a7f3d0); }
+    :where(html.dark) .text-gray-300 { color: #5B6B82; }
+    :where(html.dark) .text-gray-400 { color: #8B9AB0; }
+    :where(html.dark) .text-gray-500 { color: #9CA9BB; }
+    :where(html.dark) .text-gray-600 { color: #B4C0CF; }
+    :where(html.dark) .text-gray-700 { color: #CBD5E1; }
+    :where(html.dark) .text-gray-800 { color: #E2E8F0; }
+    :where(html.dark) .text-gray-900 { color: #F1F5F9; }
+    :where(html.dark) .text-green-600 { color: var(--color-green-400, #4ade80); }
+    :where(html.dark) .text-green-700 { color: var(--color-green-300, #86efac); }
+    :where(html.dark) .text-green-800 { color: var(--color-green-300, #86efac); }
+    :where(html.dark) .text-green-900 { color: var(--color-green-200, #bbf7d0); }
+    :where(html.dark) .text-indigo-700 { color: var(--color-indigo-300, #a5b4fc); }
+    :where(html.dark) .text-indigo-800 { color: var(--color-indigo-300, #a5b4fc); }
+    :where(html.dark) .text-purple-600 { color: var(--color-purple-400, #c084fc); }
+    :where(html.dark) .text-purple-700 { color: var(--color-purple-300, #d8b4fe); }
+    :where(html.dark) .text-purple-800 { color: var(--color-purple-300, #d8b4fe); }
+    :where(html.dark) .text-red-600 { color: var(--color-red-400, #f87171); }
+    :where(html.dark) .text-red-700 { color: var(--color-red-300, #fca5a5); }
+    :where(html.dark) .text-red-800 { color: var(--color-red-300, #fca5a5); }
+    :where(html.dark) .text-rose-600 { color: var(--color-rose-400, #fb7185); }
+    :where(html.dark) .text-rose-700 { color: var(--color-rose-300, #fda4af); }
+    :where(html.dark) .text-rose-800 { color: var(--color-rose-300, #fda4af); }
+    :where(html.dark) .text-rose-900 { color: var(--color-rose-200, #fecdd3); }
+    :where(html.dark) .text-teal-700 { color: var(--color-teal-300, #5eead4); }
+    :where(html.dark) .text-yellow-700 { color: var(--color-yellow-300, #fde047); }
+    :where(html.dark) .text-yellow-800 { color: var(--color-yellow-300, #fde047); }
+    :where(html.dark) .to-\[\#F7F9FC\] { --tw-gradient-to: #0B1220; }
+    :where(html.dark) .to-blue-50\/50 { --tw-gradient-to: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500, #3b82f6) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .to-teal-50\/60 { --tw-gradient-to: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 60%, transparent); }
+    :where(html.dark) .to-white { --tw-gradient-to: #111A2B; }
+    :where(html.dark) .via-\[\#F7F9FC\] { --tw-gradient-via: #0B1220; }
+    :where(html.dark) .group:hover .group-hover\:bg-teal-50 { background-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B); }
+    :where(html.dark) .group:hover .group-hover\:text-\[\#066668\] { color: #5ED6D8; }
+    :where(html.dark) .group:hover .group-hover\:text-\[\#087F82\] { color: #3DC6C9; }
+    :where(html.dark) .group:hover .group-hover\:text-\[\#153B70\] { color: #93B8EE; }
+    :where(html.dark) .hover\:bg-\[\#F7F9FC\]:hover { background-color: #0B1220; }
+    :where(html.dark) .hover\:bg-amber-100:hover { background-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-amber-200:hover { background-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 30%, #111A2B); }
+    :where(html.dark) .hover\:bg-amber-50:hover { background-color: color-mix(in oklab, var(--color-amber-500, #f59e0b) 12%, #111A2B); }
+    :where(html.dark) .hover\:bg-blue-50:hover { background-color: color-mix(in oklab, var(--color-blue-500, #3b82f6) 12%, #111A2B); }
+    :where(html.dark) .hover\:bg-emerald-100:hover { background-color: color-mix(in oklab, var(--color-emerald-500, #10b981) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-gray-100:hover { background-color: #1E293B; }
+    :where(html.dark) .hover\:bg-gray-100\/60:hover { background-color: color-mix(in oklab, #1E293B 60%, transparent); }
+    :where(html.dark) .hover\:bg-gray-100\/70:hover { background-color: color-mix(in oklab, #1E293B 70%, transparent); }
+    :where(html.dark) .hover\:bg-gray-200:hover { background-color: #273449; }
+    :where(html.dark) .hover\:bg-gray-50:hover { background-color: #172135; }
+    :where(html.dark) .hover\:bg-gray-50\/50:hover { background-color: color-mix(in oklab, #172135 50%, transparent); }
+    :where(html.dark) .hover\:bg-gray-50\/60:hover { background-color: color-mix(in oklab, #172135 60%, transparent); }
+    :where(html.dark) .hover\:bg-gray-50\/70:hover { background-color: color-mix(in oklab, #172135 70%, transparent); }
+    :where(html.dark) .hover\:bg-gray-50\/80:hover { background-color: color-mix(in oklab, #172135 80%, transparent); }
+    :where(html.dark) .hover\:bg-indigo-100:hover { background-color: color-mix(in oklab, var(--color-indigo-500, #6366f1) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-red-100:hover { background-color: color-mix(in oklab, var(--color-red-500, #ef4444) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-red-50:hover { background-color: color-mix(in oklab, var(--color-red-500, #ef4444) 12%, #111A2B); }
+    :where(html.dark) .hover\:bg-rose-100:hover { background-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-rose-50:hover { background-color: color-mix(in oklab, var(--color-rose-500, #f43f5e) 12%, #111A2B); }
+    :where(html.dark) .hover\:bg-slate-100:hover { background-color: #1E293B; }
+    :where(html.dark) .hover\:bg-slate-50:hover { background-color: #172135; }
+    :where(html.dark) .hover\:bg-teal-100:hover { background-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 20%, #111A2B); }
+    :where(html.dark) .hover\:bg-teal-50:hover { background-color: color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B); }
+    :where(html.dark) .hover\:bg-teal-50\/20:hover { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 20%, transparent); }
+    :where(html.dark) .hover\:bg-teal-50\/30:hover { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 30%, transparent); }
+    :where(html.dark) .hover\:bg-teal-50\/50:hover { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 50%, transparent); }
+    :where(html.dark) .hover\:bg-teal-50\/70:hover { background-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-500, #14b8a6) 12%, #111A2B) 70%, transparent); }
+    :where(html.dark) .hover\:bg-white:hover { background-color: #111A2B; }
+    :where(html.dark) .hover\:bg-white\/10:hover { background-color: color-mix(in oklab, #111A2B 10%, transparent); }
+    :where(html.dark) .hover\:bg-white\/20:hover { background-color: color-mix(in oklab, #111A2B 20%, transparent); }
+    :where(html.dark) .hover\:bg-white\/25:hover { background-color: color-mix(in oklab, #111A2B 25%, transparent); }
+    :where(html.dark) .hover\:bg-white\/60:hover { background-color: color-mix(in oklab, #111A2B 60%, transparent); }
+    :where(html.dark) .hover\:border-gray-200:hover { border-color: #273449; }
+    :where(html.dark) .hover\:border-gray-300:hover { border-color: #334155; }
+    :where(html.dark) .hover\:border-gray-400:hover { border-color: #475569; }
+    :where(html.dark) .hover\:text-\[\#066668\]:hover { color: #5ED6D8; }
+    :where(html.dark) .hover\:text-\[\#087F82\]:hover { color: #3DC6C9; }
+    :where(html.dark) .hover\:text-\[\#153B70\]:hover { color: #93B8EE; }
+    :where(html.dark) .hover\:text-amber-600:hover { color: var(--color-amber-400, #fbbf24); }
+    :where(html.dark) .hover\:text-amber-800:hover { color: var(--color-amber-300, #fcd34d); }
+    :where(html.dark) .hover\:text-emerald-600:hover { color: var(--color-emerald-400, #34d399); }
+    :where(html.dark) .hover\:text-emerald-800:hover { color: var(--color-emerald-300, #6ee7b7); }
+    :where(html.dark) .hover\:text-emerald-900:hover { color: var(--color-emerald-200, #a7f3d0); }
+    :where(html.dark) .hover\:text-gray-600:hover { color: #B4C0CF; }
+    :where(html.dark) .hover\:text-gray-700:hover { color: #CBD5E1; }
+    :where(html.dark) .hover\:text-gray-800:hover { color: #E2E8F0; }
+    :where(html.dark) .hover\:text-red-600:hover { color: var(--color-red-400, #f87171); }
+    :where(html.dark) .hover\:text-rose-600:hover { color: var(--color-rose-400, #fb7185); }
+    :where(html.dark) .hover\:text-rose-700:hover { color: var(--color-rose-300, #fda4af); }
+    :where(html.dark) .hover\:text-rose-800:hover { color: var(--color-rose-300, #fda4af); }
+}

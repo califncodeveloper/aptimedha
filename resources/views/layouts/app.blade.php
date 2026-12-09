@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
+    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-seo :title="$title ?? null" :description="$metaDescription ?? null" :canonical="$canonicalUrl ?? null" :schema="$schema ?? null" :ogType="$ogType ?? 'website'" :ogImage="$ogImage ?? null" :noindex="$noindex ?? false" />
@@ -118,6 +119,8 @@
                             title="Search Topics (Ctrl+K)">
                         <i data-lucide="search" class="w-5 h-5"></i>
                     </button>
+
+                    <x-theme-toggle class="text-[#243247]/80 hover:text-[#087F82] hover:bg-teal-50/70" />
 
                     @guest
                         <div class="hidden sm:flex items-center gap-2">
