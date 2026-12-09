@@ -32,7 +32,7 @@
     {{-- Main Navbar (Clean, Premium, Properly Spaced matching Client Mockup) --}}
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs">
         <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-            <div class="flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4 lg:gap-6 xl:gap-8">
+            <div class="flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4 lg:gap-6 xl:gap-4">
                 
                 {{-- Brand Logo --}}
                 <div class="flex-shrink-0 min-w-0">
@@ -42,10 +42,10 @@
                 </div>
 
                 {{-- Desktop Navigation Links --}}
-                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 font-medium text-sm">
+                <nav class="hidden xl:flex items-center gap-1 font-medium text-sm">
                     <a href="{{ url('/') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->is('/'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->is('/'),
                        ])>
@@ -53,7 +53,7 @@
                     </a>
                     <a href="{{ route('categories.show', 'arithmetic-aptitude') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->is('categories/arithmetic-aptitude*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->is('categories/arithmetic-aptitude*'),
                        ])>
@@ -61,7 +61,7 @@
                     </a>
                     <a href="{{ route('categories.show', 'logical-reasoning') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->is('categories/logical-reasoning*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->is('categories/logical-reasoning*'),
                        ])>
@@ -69,7 +69,7 @@
                     </a>
                     <a href="{{ route('categories.show', 'programming') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->is('categories/programming*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->is('categories/programming*'),
                        ])>
@@ -77,7 +77,7 @@
                     </a>
                     <a href="{{ route('mcq.index') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->routeIs('mcq.*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->routeIs('mcq.*'),
                        ])>
@@ -85,7 +85,7 @@
                     </a>
                     <a href="{{ route('placement.index') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->routeIs('placement*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->routeIs('placement*'),
                        ])>
@@ -93,7 +93,7 @@
                     </a>
                     <a href="{{ route('current-affairs.index') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->routeIs('current-affairs*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->routeIs('current-affairs*'),
                        ])>
@@ -101,7 +101,7 @@
                     </a>
                     <a href="{{ route('blog.index') }}"
                        @class([
-                           'px-2.5 xl:px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
+                           'px-2 py-2 rounded-xl transition-colors whitespace-nowrap text-sm',
                            'text-[#087F82] font-bold bg-teal-50' => request()->routeIs('blog.*'),
                            'text-[#243247] hover:text-[#087F82] hover:bg-gray-50' => !request()->routeIs('blog.*'),
                        ])>
@@ -189,7 +189,7 @@
                     {{-- Mobile Hamburger --}}
                     <button @click="mobileMenu = !mobileMenu"
                             type="button"
-                            class="lg:hidden p-2 text-[#243247] hover:bg-gray-100 rounded-lg transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                            class="xl:hidden p-2 text-[#243247] hover:bg-gray-100 rounded-lg transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                             aria-label="Toggle navigation menu">
                         <i x-show="!mobileMenu" data-lucide="menu" class="w-6 h-6"></i>
                         <i x-show="mobileMenu" data-lucide="x" class="w-6 h-6" x-cloak></i>
@@ -207,7 +207,7 @@
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
              @click="mobileMenu = false"
-             class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden"
+             class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs xl:hidden"
              x-cloak></div>
 
         {{-- Mobile Slide-down Navigation Menu --}}
@@ -218,9 +218,9 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100 translate-y-0"
              x-transition:leave-end="opacity-0 -translate-y-2"
-             class="lg:hidden relative z-50 border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-1.5 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto scrollbar-thin"
+             class="xl:hidden relative z-50 border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-1.5 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto scrollbar-thin"
              x-cloak>
-            <div class="flex items-center justify-between pb-2 border-b border-gray-100 lg:hidden">
+            <div class="flex items-center justify-between pb-2 border-b border-gray-100 xl:hidden">
                 <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Navigation Menu</span>
                 <button @click="mobileMenu = false" class="p-1.5 text-gray-500 hover:text-[#153B70] rounded-lg" aria-label="Close menu">
                     <i data-lucide="x" class="w-5 h-5"></i>

@@ -478,7 +478,7 @@ class BulkMcqImportTest extends TestCase
         $this->assertEquals(1, $summary['invalid_count']);
 
         $rowResults = $previewResponse->viewData('rows');
-        $this->assertStringContainsString('Subject mismatch', implode('; ', $rowResults[0]['errors']));
+        $this->assertStringContainsString('Unit mismatch', implode('; ', $rowResults[0]['errors']));
     }
 
     /**
@@ -1263,7 +1263,7 @@ class BulkMcqImportTest extends TestCase
         $this->assertEquals(1, $summary['invalid_count']);
 
         $rowResults = $preview->viewData('rows');
-        $this->assertStringContainsString('Category mismatch', implode('; ', $rowResults[0]['errors']));
+        $this->assertStringContainsString('Subject mismatch', implode('; ', $rowResults[0]['errors']));
         $this->assertStringContainsString('Category Beta', implode('; ', $rowResults[0]['errors']));
     }
 
@@ -1310,7 +1310,7 @@ class BulkMcqImportTest extends TestCase
         $this->assertEquals(1, $summary['invalid_count']);
 
         $rowResults = $preview->viewData('rows');
-        $this->assertStringContainsString('Unknown category', implode('; ', $rowResults[0]['errors']));
+        $this->assertStringContainsString('Unknown subject', implode('; ', $rowResults[0]['errors']));
     }
 
     /**

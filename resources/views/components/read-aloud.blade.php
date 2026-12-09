@@ -152,7 +152,8 @@
                 if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = document.documentElement.lang || 'en'; }
                 const next = () => { if (gen === this.gen && this.status === 'playing') this.speakFrom(i + 1); };
                 u.onend = next;
-                u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') next(); };
+                // Errors from our own cancel() are expected; any other error (no audio, blocked) stops cleanly.
+                u.onerror = (e) => { if (gen === this.gen && e.error !== 'interrupted' && e.error !== 'canceled') this.stop(); };
                 synth.speak(u);
             },
 

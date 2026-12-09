@@ -175,7 +175,7 @@ class TaxonomyMatcher
             if (!$matchedCategory) {
                 return [
                     'success' => false,
-                    'error' => "Unknown category '{$categoryInput}'. Category does not exist in taxonomy.",
+                    'error' => "Unknown subject '{$categoryInput}'. Subject does not exist in taxonomy.",
                 ];
             }
         }
@@ -195,20 +195,20 @@ class TaxonomyMatcher
                 if ($anySubject && $matchedCategory) {
                     return [
                         'success' => false,
-                        'error' => "Subject '{$anySubject->name}' does not belong to category '{$matchedCategory->name}'.",
+                        'error' => "Unit '{$anySubject->name}' does not belong to subject '{$matchedCategory->name}'.",
                     ];
                 }
 
                 return [
                     'success' => false,
-                    'error' => "Unknown subject '{$subjectInput}'. Subject does not exist in taxonomy.",
+                    'error' => "Unknown unit '{$subjectInput}'. Unit does not exist in taxonomy.",
                 ];
             }
 
             if ($matchedCategory && (int) $matchedSubject->category_id !== (int) $matchedCategory->id) {
                 return [
                     'success' => false,
-                    'error' => "Subject '{$matchedSubject->name}' does not belong to category '{$matchedCategory->name}'.",
+                    'error' => "Unit '{$matchedSubject->name}' does not belong to subject '{$matchedCategory->name}'.",
                 ];
             }
         }
@@ -233,7 +233,7 @@ class TaxonomyMatcher
             if ($matchedCategory && $matchedSubject) {
                 $catLabel = " under category '{$matchedCategory->name}' and subject '{$matchedSubject->name}'";
             } elseif ($matchedCategory) {
-                $catLabel = " under category '{$matchedCategory->name}'";
+                $catLabel = " under subject '{$matchedCategory->name}'";
             } elseif ($categoryInput !== '') {
                 $catLabel = " for topic column '{$categoryInput}'";
             }
@@ -252,7 +252,7 @@ class TaxonomyMatcher
                 $actualCat = $first->category?->name ?? 'Unknown';
                 return [
                     'success' => false,
-                    'error' => "Category mismatch: topic '{$first->name}' belongs to category '{$actualCat}', but row specifies '{$matchedCategory->name}'.",
+                    'error' => "Subject mismatch: topic '{$first->name}' belongs to subject '{$actualCat}', but row specifies '{$matchedCategory->name}'.",
                 ];
             }
             $matchingTopics = $categoryMatches;
@@ -266,7 +266,7 @@ class TaxonomyMatcher
                 $actualSub = $first->subject?->name ?? 'None';
                 return [
                     'success' => false,
-                    'error' => "Subject mismatch: topic '{$first->name}' belongs to subject '{$actualSub}', but row specifies '{$matchedSubject->name}'.",
+                    'error' => "Unit mismatch: topic '{$first->name}' belongs to unit '{$actualSub}', but row specifies '{$matchedSubject->name}'.",
                 ];
             }
             $matchingTopics = $subjectMatches;
@@ -276,7 +276,7 @@ class TaxonomyMatcher
         if ($matchingTopics->count() > 1) {
             return [
                 'success' => false,
-                'error' => "Ambiguous topic mapping: multiple taxonomy records match '{$topicInput}'. Please specify the exact category and subject.",
+                'error' => "Ambiguous topic mapping: multiple taxonomy records match '{$topicInput}'. Please specify the exact subject and unit.",
             ];
         }
 

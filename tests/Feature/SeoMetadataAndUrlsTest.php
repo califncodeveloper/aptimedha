@@ -86,7 +86,7 @@ class SeoMetadataAndUrlsTest extends TestCase
         // Categories index
         $indexResponse = $this->get(route('categories.index'));
         $indexResponse->assertOk();
-        $this->assertSingleTitle($indexResponse->getContent(), 'All Categories & Subject Tracks | AptiMedha');
+        $this->assertSingleTitle($indexResponse->getContent(), 'All Subjects & Unit Tracks | AptiMedha');
         $this->assertSingleMetaDescription($indexResponse->getContent());
 
         // Category show
