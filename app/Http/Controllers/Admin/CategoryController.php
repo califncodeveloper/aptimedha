@@ -59,7 +59,7 @@ class CategoryController
 
         Category::create($validated);
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
+        return redirect()->route('admin.categories.index')->with('success', 'Subject created successfully.');
     }
 
     /**
@@ -86,7 +86,7 @@ class CategoryController
 
         $category->update($validated);
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
+        return redirect()->route('admin.categories.index')->with('success', 'Subject updated successfully.');
     }
 
     /**
@@ -100,18 +100,18 @@ class CategoryController
 
         if ($hasSubjects || $hasTopics || $hasQuestions) {
             $counts = [];
-            if ($hasSubjects) $counts[] = $category->subjects()->count() . ' subject(s)';
+            if ($hasSubjects) $counts[] = $category->subjects()->count() . ' unit(s)';
             if ($hasTopics) $counts[] = $category->topics()->count() . ' topic(s)';
             if ($hasQuestions) $counts[] = $category->questions()->count() . ' question(s)';
 
             return redirect()->route('admin.categories.index')->with(
                 'error',
-                'Cannot delete category "' . $category->name . '" because it contains dependent content (' . implode(', ', $counts) . '). Deactivate it instead.'
+                'Cannot delete subject "' . $category->name . '" because it contains dependent content (' . implode(', ', $counts) . '). Deactivate it instead.'
             );
         }
 
         $category->delete();
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category deleted successfully.');
+        return redirect()->route('admin.categories.index')->with('success', 'Subject deleted successfully.');
     }
 }

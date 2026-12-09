@@ -19,18 +19,27 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h2 class="text-xl font-bold text-[#153B70]">Registered Users ({{ $users->total() }})</h2>
-                <p class="text-xs text-gray-500">Real database records of learners, contributors and administrative users.</p>
+                <p class="text-xs text-gray-500">Manage learners, blog editors, approval workflows, and admin security.</p>
             </div>
-            <div class="flex items-center gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="px-3 py-1 rounded-lg bg-blue-50 text-[#153B70] font-semibold border border-blue-100">
                     Total: {{ number_format($totalUsers) }}
                 </span>
                 <span class="px-3 py-1 rounded-lg bg-teal-50 text-[#087F82] font-semibold border border-teal-100">
                     Students: {{ number_format($studentCount) }}
                 </span>
+                <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold border border-emerald-100">
+                    Blog Editors: {{ number_format($blogEditorCount) }}
+                </span>
                 <span class="px-3 py-1 rounded-lg bg-purple-50 text-purple-700 font-semibold border border-purple-100">
                     Admins: {{ number_format($adminCount) }}
                 </span>
+                <a href="{{ route('admin.users.password.edit') }}" class="inline-flex items-center px-3.5 py-1.5 rounded-xl border border-[#153B70]/25 bg-white text-[#153B70] hover:bg-blue-50 font-bold transition-colors shadow-2xs">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 mr-1.5"></i> Change Admin Password
+                </a>
+                <a href="{{ route('admin.users.create') }}" class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-[#087F82] hover:bg-[#066668] text-white font-bold transition-colors shadow-2xs">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 mr-1.5"></i> Create Account
+                </a>
             </div>
         </div>
 
@@ -49,6 +58,7 @@
                 <select name="role" class="px-3 py-2 border border-gray-200 rounded-xl text-xs focus:border-[#087F82] focus:outline-none w-full sm:w-44">
                     <option value="">All Roles</option>
                     <option value="user" {{ $roleFilter === 'user' ? 'selected' : '' }}>Student / User</option>
+                    <option value="blog_editor" {{ $roleFilter === 'blog_editor' ? 'selected' : '' }}>Blog Editor</option>
                     <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Administrator</option>
                 </select>
 
@@ -102,6 +112,23 @@
                                         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800">
                                             Admin
                                         </span>
+                                    @elseif($user->isBlogEditor())
+                                        <div class="space-y-1">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 inline-block">
+                                                Blog Editor
+                                            </span>
+                                            <div>
+                                                <form action="{{ route('admin.users.toggle-blog-approval', $user) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit"
+                                                            title="Click to toggle article approval requirement"
+                                                            class="text-[10px] font-bold px-2 py-0.5 rounded border cursor-pointer transition-colors {{ $user->requiresBlogApproval() ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' : 'bg-teal-50 text-[#087F82] border-teal-200 hover:bg-teal-100' }}">
+                                                        {{ $user->requiresBlogApproval() ? 'Approval Required' : 'Direct Publish' }}
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     @else
                                         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-[#153B70]">
                                             Student / User
@@ -109,9 +136,13 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-600">
-                                    <span class="font-semibold text-[#087F82]">{{ $user->bookmarks_count }}</span> bookmarks &bull;
-                                    <span class="font-semibold text-[#153B70]">{{ $user->discussions_count }}</span> posts &bull;
-                                    <span class="font-semibold text-amber-600">{{ $user->reports_count }}</span> reports
+                                    @if($user->isBlogEditor())
+                                        <span class="font-semibold text-[#087F82]">{{ $user->blogs_count }}</span> articles
+                                    @else
+                                        <span class="font-semibold text-[#087F82]">{{ $user->bookmarks_count }}</span> bookmarks &bull;
+                                        <span class="font-semibold text-[#153B70]">{{ $user->discussions_count }}</span> posts &bull;
+                                        <span class="font-semibold text-amber-600">{{ $user->reports_count }}</span> reports
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-400">
                                     {{ $user->created_at?->format('M d, Y') ?? 'N/A' }}

@@ -155,7 +155,7 @@
                         <tr>
                             <th class="px-4 py-3">Row</th>
                             <th class="px-4 py-3">Status</th>
-                            <th class="px-4 py-3">Category & Topic</th>
+                            <th class="px-4 py-3">Subject & Topic</th>
                             <th class="px-4 py-3">Q#</th>
                             <th class="px-4 py-3">Question Statement</th>
                             <th class="px-4 py-3">Images</th>

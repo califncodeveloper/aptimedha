@@ -49,11 +49,11 @@
 
         {{-- Sidebar Header --}}
         <div class="flex h-16 items-center justify-between px-4 border-b border-white/10">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-2" x-show="sidebarOpen || mobileSidebar">
+            <a href="{{ Auth::user()?->isBlogEditor() ? route('admin.blogs.index') : route('admin.dashboard') }}" class="flex items-center space-x-2" x-show="sidebarOpen || mobileSidebar">
                 <x-application-logo variant="light" size="sm" />
-                <span class="text-xs font-medium text-white/70 bg-white/10 px-2 py-0.5 rounded">Admin</span>
+                <span class="text-xs font-medium text-white/70 bg-white/10 px-2 py-0.5 rounded">{{ Auth::user()?->isBlogEditor() ? 'Editor' : 'Admin' }}</span>
             </a>
-            <a href="{{ route('admin.dashboard') }}" x-show="!sidebarOpen && !mobileSidebar" class="mx-auto" x-cloak>
+            <a href="{{ Auth::user()?->isBlogEditor() ? route('admin.blogs.index') : route('admin.dashboard') }}" x-show="!sidebarOpen && !mobileSidebar" class="mx-auto" x-cloak>
                 <span class="text-lg font-bold text-white">A</span>
             </a>
             {{-- Close button on mobile --}}
@@ -65,23 +65,28 @@
         {{-- Navigation --}}
         <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 scrollbar-thin">
             @php
-                $navItems = [
-                    ['label' => 'Dashboard', 'icon' => 'layout-dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard*'],
-                    ['label' => 'MCQ Management', 'icon' => 'help-circle', 'route' => 'admin.mcqs.index', 'pattern' => 'admin.mcqs*'],
-                    ['label' => 'Categories', 'icon' => 'folder-tree', 'route' => 'admin.categories.index', 'pattern' => 'admin.categories*'],
-                    ['label' => 'Subjects', 'icon' => 'book-open', 'route' => 'admin.subjects.index', 'pattern' => 'admin.subjects*'],
-                    ['label' => 'Topics', 'icon' => 'tag', 'route' => 'admin.topics.index', 'pattern' => 'admin.topics*'],
-                    ['label' => 'Import MCQs', 'icon' => 'upload', 'route' => 'admin.mcqs.import.form', 'pattern' => 'admin.mcqs.import*'],
-                    ['label' => 'Blog Management', 'icon' => 'file-text', 'route' => 'admin.blogs.index', 'pattern' => 'admin.blog*'],
-                    ['label' => 'Placement Guides', 'icon' => 'briefcase', 'route' => 'admin.placement.index', 'pattern' => 'admin.placement*'],
-                    ['label' => 'Current Affairs', 'icon' => 'calendar', 'route' => 'admin.current-affairs.index', 'pattern' => 'admin.current-affairs*'],
-                    ['label' => 'User Management', 'icon' => 'users', 'route' => 'admin.users.index', 'pattern' => 'admin.users*'],
-                    ['label' => 'Discussions', 'icon' => 'message-square', 'route' => 'admin.discussions.index', 'pattern' => 'admin.discussions*'],
-                    ['label' => 'Reports', 'icon' => 'flag', 'route' => 'admin.reports.index', 'pattern' => 'admin.reports*'],
-                    ['label' => 'Contact Messages', 'icon' => 'mail', 'route' => 'admin.contacts.index', 'pattern' => 'admin.contacts*'],
-                    ['label' => 'Pages', 'icon' => 'file', 'route' => 'admin.pages.index', 'pattern' => 'admin.pages*'],
-                    ['label' => 'Contact Settings', 'icon' => 'settings', 'route' => 'admin.settings.index', 'pattern' => 'admin.settings*'],
-                ];
+                $isBlogEditor = Auth::user()?->isBlogEditor() ?? false;
+                $navItems = $isBlogEditor
+                    ? [
+                        ['label' => 'Blog Management', 'icon' => 'file-text', 'route' => 'admin.blogs.index', 'pattern' => 'admin.blogs*'],
+                    ]
+                    : [
+                        ['label' => 'Dashboard', 'icon' => 'layout-dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard*'],
+                        ['label' => 'MCQ Management', 'icon' => 'help-circle', 'route' => 'admin.mcqs.index', 'pattern' => 'admin.mcqs*'],
+                        ['label' => 'Subjects', 'icon' => 'folder-tree', 'route' => 'admin.categories.index', 'pattern' => 'admin.categories*'],
+                        ['label' => 'Units', 'icon' => 'book-open', 'route' => 'admin.subjects.index', 'pattern' => 'admin.subjects*'],
+                        ['label' => 'Topics', 'icon' => 'tag', 'route' => 'admin.topics.index', 'pattern' => 'admin.topics*'],
+                        ['label' => 'Import MCQs', 'icon' => 'upload', 'route' => 'admin.mcqs.import.form', 'pattern' => 'admin.mcqs.import*'],
+                        ['label' => 'Blog Management', 'icon' => 'file-text', 'route' => 'admin.blogs.index', 'pattern' => 'admin.blog*'],
+                        ['label' => 'Placement Guides', 'icon' => 'briefcase', 'route' => 'admin.placement.index', 'pattern' => 'admin.placement*'],
+                        ['label' => 'Current Affairs', 'icon' => 'calendar', 'route' => 'admin.current-affairs.index', 'pattern' => 'admin.current-affairs*'],
+                        ['label' => 'User Management', 'icon' => 'users', 'route' => 'admin.users.index', 'pattern' => 'admin.users*'],
+                        ['label' => 'Discussions', 'icon' => 'message-square', 'route' => 'admin.discussions.index', 'pattern' => 'admin.discussions*'],
+                        ['label' => 'Reports', 'icon' => 'flag', 'route' => 'admin.reports.index', 'pattern' => 'admin.reports*'],
+                        ['label' => 'Contact Messages', 'icon' => 'mail', 'route' => 'admin.contacts.index', 'pattern' => 'admin.contacts*'],
+                        ['label' => 'Pages', 'icon' => 'file', 'route' => 'admin.pages.index', 'pattern' => 'admin.pages*'],
+                        ['label' => 'Contact Settings', 'icon' => 'settings', 'route' => 'admin.settings.index', 'pattern' => 'admin.settings*'],
+                    ];
             @endphp
 
             @foreach($navItems as $item)
@@ -144,9 +149,14 @@
                     <div x-show="open"
                          @click.away="open = false"
                          x-transition
-                         class="absolute right-0 mt-2 w-48 rounded-lg bg-white shadow-lg ring-1 ring-black/5 py-1 z-50"
+                         class="absolute right-0 mt-2 w-52 rounded-lg bg-white shadow-lg ring-1 ring-black/5 py-1 z-50"
                          x-cloak>
-                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-[#243247] hover:bg-gray-50">Admin Dashboard</a>
+                        @if(Auth::user()?->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-[#243247] hover:bg-gray-50">Admin Dashboard</a>
+                            <a href="{{ route('admin.users.password.edit') }}" class="block px-4 py-2 text-sm text-[#243247] hover:bg-gray-50">Change Admin Password</a>
+                        @else
+                            <a href="{{ route('admin.blogs.index') }}" class="block px-4 py-2 text-sm text-[#243247] hover:bg-gray-50">Blog Management</a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-[#243247] hover:bg-gray-50">

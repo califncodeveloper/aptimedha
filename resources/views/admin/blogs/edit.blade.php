@@ -17,6 +17,8 @@
                 </a>
                 @if($blog->status === 'published')
                     <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Published</span>
+                @elseif($blog->status === 'pending_approval')
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Pending Approval</span>
                 @elseif($blog->status === 'draft')
                     <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Draft</span>
                 @else
@@ -24,6 +26,12 @@
                 @endif
             </div>
         </div>
+
+        @if($blog->rejection_note)
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                <strong>Administrator Revision Note:</strong> {{ $blog->rejection_note }}
+            </div>
+        @endif
 
         {{-- Validation Errors --}}
         @if ($errors->any())
@@ -93,10 +101,14 @@
                         <label for="status" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
                             Status <span class="text-rose-500">*</span>
                         </label>
+                        @php $canPublishDirectly = Auth::user()?->canPublishBlogsDirectly() ?? false; @endphp
                         <select id="status" name="status" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:border-[#087F82] focus:outline-none font-semibold">
                             <option value="draft" @selected(old('status', $blog->status) === 'draft')>Save as Draft</option>
-                            <option value="published" @selected(old('status', $blog->status) === 'published')>Published</option>
-                            <option value="archived" @selected(old('status', $blog->status) === 'archived')>Archived</option>
+                            <option value="pending_approval" @selected(old('status', $blog->status) === 'pending_approval')>Submit for Admin Approval</option>
+                            @if($canPublishDirectly)
+                                <option value="published" @selected(old('status', $blog->status) === 'published')>Published</option>
+                                <option value="archived" @selected(old('status', $blog->status) === 'archived')>Archived</option>
+                            @endif
                         </select>
                     </div>
 
@@ -237,9 +249,18 @@
                 <a href="{{ route('admin.blogs.index') }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors">
                     Cancel
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#153B70] hover:bg-[#0e2a52] text-white text-xs font-bold shadow-xs transition-colors">
-                    Update Article
-                </button>
+                @if(!$canPublishDirectly)
+                    <button type="submit" onclick="document.getElementById('status').value='draft'" class="px-5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors cursor-pointer">
+                        Save as Draft
+                    </button>
+                    <button type="submit" onclick="document.getElementById('status').value='pending_approval'" class="px-6 py-2.5 rounded-xl bg-[#087F82] hover:bg-[#066668] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        Update & Submit for Approval
+                    </button>
+                @else
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#153B70] hover:bg-[#0e2a52] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        Update Article
+                    </button>
+                @endif
             </div>
         </form>
     </div>

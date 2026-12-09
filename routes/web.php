@@ -13,6 +13,7 @@ use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Frontend\SitemapController;
 
 // Auth Controllers
+use App\Http\Controllers\Auth\BlogEditorLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -92,6 +93,7 @@ Route::get('/robots.txt', function () {
         'Allow: /',
         '',
         'Disallow: /admin',
+        'Disallow: /blog-editor',
         'Disallow: /dashboard',
         'Disallow: /login',
         'Disallow: /register',
@@ -116,6 +118,9 @@ Route::get('/robots.txt', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
+
+    Route::get('/blog-editor/login', [BlogEditorLoginController::class, 'showLoginForm'])->name('blog-editor.login');
+    Route::post('/blog-editor/login', [BlogEditorLoginController::class, 'login'])->name('blog-editor.login.submit');
 
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
     Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:registration');
@@ -179,10 +184,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('categories', AdminCategoryController::class)->except(['show']);
     Route::resource('subjects', SubjectController::class)->except(['show']);
     Route::resource('topics', TopicController::class)->except(['show']);
-    Route::patch('blogs/{blog}/toggle-status', [AdminBlogController::class, 'toggleStatus'])->name('blogs.toggle-status');
-    Route::get('blogs/{blog}/preview', [AdminBlogController::class, 'preview'])->name('blogs.preview');
-    Route::post('blogs/upload-image', [AdminBlogController::class, 'uploadEmbeddedImage'])->name('blogs.upload-image');
-    Route::resource('blogs', AdminBlogController::class)->except(['show']);
     Route::resource('blog-categories', BlogCategoryController::class)->except(['show']);
 
     Route::patch('placement/{placement}/toggle-status', [PlacementGuideController::class, 'toggleStatus'])->name('placement.toggle-status');
@@ -195,7 +196,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('current-affairs/{currentAffair}/preview', [AdminCurrentAffairController::class, 'preview'])->name('current-affairs.preview');
     Route::resource('current-affairs', AdminCurrentAffairController::class);
 
-    Route::resource('users', UserController::class)->except(['create', 'store']);
+    Route::get('users/password/change', [UserController::class, 'showPasswordForm'])->name('users.password.edit');
+    Route::put('users/password/change', [UserController::class, 'updatePassword'])->name('users.password.update');
+    Route::patch('users/{user}/toggle-blog-approval', [UserController::class, 'toggleBlogApproval'])->name('users.toggle-blog-approval');
+    Route::resource('users', UserController::class);
 
     Route::get('discussions', [AdminDiscussionController::class, 'index'])->name('discussions.index');
     Route::patch('discussions/{discussion}/status', [AdminDiscussionController::class, 'updateStatus'])->name('discussions.status');
@@ -222,4 +226,20 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('cloudinary-test/upload', [CloudinaryTestController::class, 'upload'])->name('cloudinary-test.upload');
     Route::post('cloudinary-test/verify-live', [CloudinaryTestController::class, 'runAutomatedCheck'])->name('cloudinary-test.verify-live');
     Route::delete('cloudinary-test/delete', [CloudinaryTestController::class, 'delete'])->name('cloudinary-test.delete');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Blog Management Routes (Administrators & Blog Editors)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'blog_manager'])->prefix('admin')->name('admin.')->group(function () {
+    Route::patch('blogs/{blog}/toggle-status', [AdminBlogController::class, 'toggleStatus'])->name('blogs.toggle-status');
+    Route::patch('blogs/{blog}/submit-approval', [AdminBlogController::class, 'submitForApproval'])->name('blogs.submit-approval');
+    Route::patch('blogs/{blog}/approve', [AdminBlogController::class, 'approve'])->name('blogs.approve');
+    Route::patch('blogs/{blog}/reject', [AdminBlogController::class, 'reject'])->name('blogs.reject');
+    Route::get('blogs/{blog}/preview', [AdminBlogController::class, 'preview'])->name('blogs.preview');
+    Route::post('blogs/upload-image', [AdminBlogController::class, 'uploadEmbeddedImage'])->name('blogs.upload-image');
+    Route::resource('blogs', AdminBlogController::class)->except(['show']);
 });

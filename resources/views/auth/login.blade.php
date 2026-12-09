@@ -117,9 +117,17 @@
                         Sign In to AptiMedha
                     </button>
 
-                    <div class="text-center text-xs text-gray-500 pt-4 border-t border-gray-100">
-                        Don't have an account yet?
-                        <a href="{{ route('register') }}" class="font-bold text-[#087F82] hover:underline">Create free account</a>
+                    <div class="text-center text-xs text-gray-500 pt-4 border-t border-gray-100 space-y-2">
+                        <div>
+                            Don't have an account yet?
+                            <a href="{{ route('register') }}" class="font-bold text-[#087F82] hover:underline">Create free account</a>
+                        </div>
+                        <div>
+                            <a href="{{ route('blog-editor.login') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#153B70] hover:text-[#087F82] hover:underline">
+                                <i data-lucide="pen-tool" class="w-3 h-3"></i>
+                                <span>Blog Editor Portal Login</span>
+                            </a>
+                        </div>
                     </div>
                 </form>
             </div>

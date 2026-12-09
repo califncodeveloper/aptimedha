@@ -39,10 +39,10 @@
             {{-- Taxonomy Structure --}}
             <div class="p-5 bg-white rounded-2xl border border-gray-200/90 shadow-xs flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Taxonomy</p>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Subjects</p>
                     <p class="text-2xl sm:text-3xl font-extrabold text-[#153B70] mt-1">{{ number_format($activeCategories) }}</p>
                     <p class="text-[11px] text-gray-500 mt-1">
-                        {{ number_format($activeSubjects) }} subjects &bull; {{ number_format($activeTopics) }} leaf topics
+                        {{ number_format($activeSubjects) }} units &bull; {{ number_format($activeTopics) }} leaf topics
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
@@ -133,7 +133,7 @@
                     <i data-lucide="folder-plus" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h4 class="font-bold text-sm text-[#243247]">New Category</h4>
+                    <h4 class="font-bold text-sm text-[#243247]">New Subject</h4>
                     <p class="text-xs text-gray-400">Taxonomy hierarchy</p>
                 </div>
             </a>
@@ -151,12 +151,12 @@
 
         {{-- Analytics & Real Database Charts Grid --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {{-- Questions by Category (Real Database Aggregate) --}}
+            {{-- Questions by Subject (Real Database Aggregate) --}}
             <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200/90 shadow-xs p-6 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                     <div>
-                        <h3 class="text-base font-bold text-[#153B70]">Questions by Category</h3>
-                        <p class="text-xs text-gray-400">Database distribution of active MCQs across top categories</p>
+                        <h3 class="text-base font-bold text-[#153B70]">Questions by Subject</h3>
+                        <p class="text-xs text-gray-400">Database distribution of active MCQs across top subjects</p>
                     </div>
                     <a href="{{ route('admin.categories.index') }}" class="text-xs font-bold text-[#087F82] hover:underline">
                         View Taxonomy &rarr;
@@ -181,7 +181,7 @@
                         @endforeach
                     </div>
                 @else
-                    <p class="text-xs text-gray-400 italic py-6 text-center">No categories recorded yet in the database.</p>
+                    <p class="text-xs text-gray-400 italic py-6 text-center">No subjects recorded yet in the database.</p>
                 @endif
             </div>
 
@@ -229,7 +229,7 @@
                         <thead class="bg-gray-50 text-gray-500 font-bold uppercase tracking-wider text-[11px] border-b border-gray-100">
                             <tr>
                                 <th class="px-6 py-3">#</th>
-                                <th class="px-6 py-3">Topic / Category</th>
+                                <th class="px-6 py-3">Topic / Subject</th>
                                 <th class="px-6 py-3">Question</th>
                                 <th class="px-6 py-3">Answer</th>
                                 <th class="px-6 py-3">Status</th>

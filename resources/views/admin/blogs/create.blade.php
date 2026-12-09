@@ -72,7 +72,7 @@
                         <label for="author_name" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
                             Author Display Name
                         </label>
-                        <input type="text" id="author_name" name="author_name" value="{{ old('author_name', 'AptiMedha Editorial Team') }}"
+                        <input type="text" id="author_name" name="author_name" value="{{ old('author_name', Auth::user()?->isBlogEditor() ? Auth::user()->name : 'AptiMedha Editorial Team') }}"
                                placeholder="e.g. AptiMedha Editorial" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:border-[#087F82] focus:outline-none">
                     </div>
 
@@ -80,10 +80,14 @@
                         <label for="status" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
                             Status <span class="text-rose-500">*</span>
                         </label>
+                        @php $canPublishDirectly = Auth::user()?->canPublishBlogsDirectly() ?? false; @endphp
                         <select id="status" name="status" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:border-[#087F82] focus:outline-none font-semibold">
-                            <option value="draft" @selected(old('status') === 'draft')>Save as Draft</option>
-                            <option value="published" @selected(old('status', 'published') === 'published')>Published</option>
-                            <option value="archived" @selected(old('status') === 'archived')>Archived</option>
+                            <option value="draft" @selected(old('status', $canPublishDirectly ? null : 'draft') === 'draft')>Save as Draft</option>
+                            <option value="pending_approval" @selected(old('status') === 'pending_approval')>Submit for Admin Approval</option>
+                            @if($canPublishDirectly)
+                                <option value="published" @selected(old('status', 'published') === 'published')>Published</option>
+                                <option value="archived" @selected(old('status') === 'archived')>Archived</option>
+                            @endif
                         </select>
                     </div>
 
@@ -206,12 +210,18 @@
                 <a href="{{ route('admin.blogs.index') }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors">
                     Cancel
                 </a>
-                <button type="submit" onclick="document.getElementById('status').value='draft'" class="px-5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors">
+                <button type="submit" onclick="document.getElementById('status').value='draft'" class="px-5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors cursor-pointer">
                     Save as Draft
                 </button>
-                <button type="submit" onclick="document.getElementById('status').value='published'" class="px-6 py-2.5 rounded-xl bg-[#087F82] hover:bg-[#066668] text-white text-xs font-bold shadow-xs transition-colors">
-                    Publish Article
-                </button>
+                @if($canPublishDirectly)
+                    <button type="submit" onclick="document.getElementById('status').value='published'" class="px-6 py-2.5 rounded-xl bg-[#087F82] hover:bg-[#066668] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        Publish Article
+                    </button>
+                @else
+                    <button type="submit" onclick="document.getElementById('status').value='pending_approval'" class="px-6 py-2.5 rounded-xl bg-[#153B70] hover:bg-[#0e2a52] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        Submit for Admin Approval
+                    </button>
+                @endif
             </div>
         </form>
     </div>

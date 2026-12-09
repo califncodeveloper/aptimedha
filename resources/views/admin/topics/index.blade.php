@@ -40,7 +40,7 @@
 
                 <div class="w-full sm:w-48">
                     <select name="category_id" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
-                        <option value="">-- All Categories --</option>
+                        <option value="">-- All Subjects --</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->id }}" {{ ($categoryId ?? '') == $cat->id ? 'selected' : '' }}>
                                 {{ $cat->name }}
@@ -51,7 +51,7 @@
 
                 <div class="w-full sm:w-48">
                     <select name="subject_id" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
-                        <option value="">-- All Subjects --</option>
+                        <option value="">-- All Units --</option>
                         @foreach($subjects as $subj)
                             <option value="{{ $subj->id }}" {{ ($subjectId ?? '') == $subj->id ? 'selected' : '' }}>
                                 {{ $subj->name }}

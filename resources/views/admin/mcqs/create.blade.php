@@ -73,14 +73,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-gray-100">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                            Category <span class="text-rose-500">*</span>
+                            Subject <span class="text-rose-500">*</span>
                         </label>
                         <select name="category_id"
                                 x-model="selectedCategory"
                                 @change="handleCategoryChange()"
                                 required
                                 class="w-full px-3.5 py-2.5 rounded-xl border @error('category_id') border-rose-500 @else border-gray-300 @enderror text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
-                            <option value="">-- Select Category --</option>
+                            <option value="">-- Select Subject --</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                             @endforeach
@@ -92,13 +92,13 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                            Subject / Branch <span class="text-gray-400 font-normal lowercase">(optional)</span>
+                            Unit / Branch <span class="text-gray-400 font-normal lowercase">(optional)</span>
                         </label>
                         <select name="subject_id"
                                 x-model="selectedSubject"
                                 @change="handleSubjectChange()"
                                 class="w-full px-3.5 py-2.5 rounded-xl border @error('subject_id') border-rose-500 @else border-gray-300 @enderror text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
-                            <option value="">-- Direct Category / None --</option>
+                            <option value="">-- Direct Subject / None --</option>
                             <template x-for="subj in filteredSubjects" :key="subj.id">
                                 <option :value="subj.id" x-text="subj.name" :selected="subj.id == selectedSubject"></option>
                             </template>

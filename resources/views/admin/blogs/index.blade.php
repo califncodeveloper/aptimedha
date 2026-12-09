@@ -28,8 +28,23 @@
             </div>
         @endif
 
+        @if(Auth::user()?->isBlogEditor())
+            <div class="p-4 rounded-xl border text-xs flex items-center justify-between gap-3 {{ Auth::user()->requiresBlogApproval() ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-teal-50 border-teal-200 text-[#153B70]' }}">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="{{ Auth::user()->requiresBlogApproval() ? 'clock' : 'check-circle-2' }}" class="w-4 h-4 shrink-0"></i>
+                    <span>
+                        @if(Auth::user()->requiresBlogApproval())
+                            <strong>Approval Workflow Active:</strong> You can save articles as drafts and submit them for administrator approval before publication.
+                        @else
+                            <strong>Direct Publishing Enabled:</strong> You can save drafts, submit for review, or publish your articles directly.
+                        @endif
+                    </span>
+                </div>
+            </div>
+        @endif
+
         {{-- Statistics Row --}}
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
             <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-2xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Articles</span>
@@ -48,13 +63,21 @@
 
             <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-2xs">
                 <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Pending Approval</span>
+                    <span class="p-2 rounded-xl bg-indigo-50 text-indigo-700"><i data-lucide="send" class="w-4 h-4"></i></span>
+                </div>
+                <p class="text-2xl font-black text-indigo-700 mt-2">{{ number_format($stats['pending_approval']) }}</p>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-2xs">
+                <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Drafts</span>
                     <span class="p-2 rounded-xl bg-amber-50 text-amber-700"><i data-lucide="file-clock" class="w-4 h-4"></i></span>
                 </div>
                 <p class="text-2xl font-black text-amber-700 mt-2">{{ number_format($stats['draft']) }}</p>
             </div>
 
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-2xs">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-2xs col-span-2 lg:col-span-1">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Views</span>
                     <span class="p-2 rounded-xl bg-teal-50 text-[#087F82]"><i data-lucide="eye" class="w-4 h-4"></i></span>
@@ -67,11 +90,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center space-x-2">
                 <a href="{{ route('admin.blogs.index') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#153B70] text-white shadow-2xs">
-                    All Articles ({{ $blogs->total() }})
+                    {{ Auth::user()?->isBlogEditor() ? 'My Articles' : 'All Articles' }} ({{ $blogs->total() }})
                 </a>
-                <a href="{{ route('admin.blog-categories.index') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 hover:border-[#087F82] hover:text-[#087F82] transition-colors">
-                    Manage Categories
-                </a>
+                @if(Auth::user()?->isAdmin())
+                    <a href="{{ route('admin.blog-categories.index') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 hover:border-[#087F82] hover:text-[#087F82] transition-colors">
+                        Manage Categories
+                    </a>
+                @endif
             </div>
 
             <div class="flex items-center space-x-3">
@@ -97,6 +122,7 @@
                     <select name="status" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:border-[#087F82] focus:outline-none">
                         <option value="">All Statuses</option>
                         <option value="published" @selected(request('status') === 'published')>Published</option>
+                        <option value="pending_approval" @selected(request('status') === 'pending_approval')>Pending Approval</option>
                         <option value="draft" @selected(request('status') === 'draft')>Draft</option>
                         <option value="archived" @selected(request('status') === 'archived')>Archived</option>
                     </select>
@@ -179,10 +205,19 @@
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Published
                                         </span>
+                                    @elseif($post->status === 'pending_approval')
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mr-1.5"></span> Pending Approval
+                                        </span>
                                     @elseif($post->status === 'draft')
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span> Draft
                                         </span>
+                                        @if($post->rejection_note)
+                                            <p class="text-[10px] text-rose-600 mt-1 max-w-[160px] truncate" title="{{ $post->rejection_note }}">
+                                                Note: {{ $post->rejection_note }}
+                                            </p>
+                                        @endif
                                     @else
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
                                             Archived
@@ -196,14 +231,45 @@
                                             <i data-lucide="eye" class="w-4 h-4"></i>
                                         </a>
 
-                                        {{-- Toggle Status --}}
-                                        <form action="{{ route('admin.blogs.toggle-status', $post) }}" method="POST" class="inline">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="p-1.5 text-gray-500 hover:text-amber-600 rounded-lg hover:bg-amber-50 transition-colors" title="{{ $post->status === 'published' ? 'Unpublish (Make Draft)' : 'Publish Article' }}">
-                                                <i data-lucide="{{ $post->status === 'published' ? 'eye-off' : 'check' }}" class="w-4 h-4"></i>
-                                            </button>
-                                        </form>
+                                        {{-- Admin Approval Actions for Pending Articles --}}
+                                        @if(Auth::user()?->isAdmin() && $post->status === 'pending_approval')
+                                            <form action="{{ route('admin.blogs.approve', $post) }}" method="POST" class="inline">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="px-2 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors cursor-pointer" title="Approve & Publish">
+                                                    Approve
+                                                </button>
+                                            </form>
+                                            <form action="{{ route('admin.blogs.reject', $post) }}" method="POST" class="inline">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="px-2 py-1 text-[11px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition-colors cursor-pointer" title="Return to Draft">
+                                                    Return
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        {{-- Submit for Approval (Draft -> Pending Approval) --}}
+                                        @if($post->status === 'draft' && Auth::user()?->isBlogEditor() && Auth::user()->requiresBlogApproval())
+                                            <form action="{{ route('admin.blogs.submit-approval', $post) }}" method="POST" class="inline">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="px-2 py-1 text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg transition-colors cursor-pointer" title="Submit for Admin Approval">
+                                                    Submit
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        {{-- Toggle Status (Only if user can publish directly) --}}
+                                        @if(Auth::user()?->canPublishBlogsDirectly())
+                                            <form action="{{ route('admin.blogs.toggle-status', $post) }}" method="POST" class="inline">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="p-1.5 text-gray-500 hover:text-amber-600 rounded-lg hover:bg-amber-50 transition-colors" title="{{ $post->status === 'published' ? 'Unpublish (Make Draft)' : 'Publish Article' }}">
+                                                    <i data-lucide="{{ $post->status === 'published' ? 'eye-off' : 'check' }}" class="w-4 h-4"></i>
+                                                </button>
+                                            </form>
+                                        @endif
 
                                         {{-- Edit --}}
                                         <a href="{{ route('admin.blogs.edit', $post) }}" class="p-1.5 text-gray-500 hover:text-[#087F82] rounded-lg hover:bg-teal-50 transition-colors" title="Edit Article">

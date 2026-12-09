@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Blog;
 use App\Models\BlogCategory;
+use App\Models\User;
 use App\Services\CloudinaryService;
 use App\Services\HtmlSanitizer;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Handles CRUD operations and publishing workflow for blog posts in the admin panel.
+ * Handles CRUD operations and publishing workflow for blog posts in the admin & blog editor panel.
  */
 class BlogController
 {
@@ -28,12 +29,45 @@ class BlogController
     {
         return $this->cloudinaryService ?? app(CloudinaryService::class);
     }
+
+    /**
+     * Ensure Blog Editors can only access/modify their own articles.
+     */
+    protected function authorizeBlogAccess(Request $request, Blog $blog): void
+    {
+        $user = $request->user();
+        if ($user && $user->isBlogEditor() && (int) $blog->author_id !== (int) $user->id) {
+            abort(403, 'You are only permitted to access and manage your own articles.');
+        }
+    }
+
+    /**
+     * Return allowed article statuses for the authenticated user.
+     *
+     * @return list<string>
+     */
+    protected function allowedStatusesFor(User $user): array
+    {
+        if ($user->isAdmin() || $user->canPublishBlogsDirectly()) {
+            return ['draft', 'pending_approval', 'published', 'archived'];
+        }
+
+        return ['draft', 'pending_approval'];
+    }
+
     /**
      * Display a listing of blog posts.
      */
     public function index(Request $request): View
     {
-        $query = Blog::with(['category', 'author']);
+        $user = $request->user();
+        $baseQuery = Blog::query();
+
+        if ($user && $user->isBlogEditor()) {
+            $baseQuery->where('author_id', $user->id);
+        }
+
+        $query = (clone $baseQuery)->with(['category', 'author', 'approver']);
 
         if ($request->filled('search')) {
             $term = '%' . $request->search . '%';
@@ -56,10 +90,11 @@ class BlogController
         $categories = BlogCategory::orderBy('name')->get();
 
         $stats = [
-            'total' => Blog::count(),
-            'published' => Blog::where('status', 'published')->count(),
-            'draft' => Blog::where('status', 'draft')->count(),
-            'views' => (int) Blog::sum('views_count'),
+            'total' => (clone $baseQuery)->count(),
+            'published' => (clone $baseQuery)->where('status', 'published')->count(),
+            'pending_approval' => (clone $baseQuery)->where('status', 'pending_approval')->count(),
+            'draft' => (clone $baseQuery)->where('status', 'draft')->count(),
+            'views' => (int) (clone $baseQuery)->sum('views_count'),
         ];
 
         return view('admin.blogs.index', compact('blogs', 'categories', 'stats'));
@@ -80,12 +115,18 @@ class BlogController
      */
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
+        if ($user && $user->isBlogEditor() && $user->requiresBlogApproval() && $request->input('status') === 'published') {
+            abort(403, 'Administrator approval is required before you can publish articles.');
+        }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:blogs,slug'],
             'blog_category_id' => ['nullable', 'exists:blog_categories,id'],
             'author_name' => ['nullable', 'string', 'max:150'],
-            'status' => ['required', Rule::in(['draft', 'published', 'archived'])],
+            'status' => ['required', Rule::in($this->allowedStatusesFor($user))],
             'published_at' => ['nullable', 'date'],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'body' => ['required', 'string'],
@@ -105,9 +146,18 @@ class BlogController
                 : $baseSlug;
         }
 
-        // Publication timestamp logic
-        if ($validated['status'] === 'published' && empty($validated['published_at'])) {
-            $validated['published_at'] = now();
+        // Publication / approval workflow timestamp logic
+        if ($validated['status'] === 'pending_approval') {
+            $validated['submitted_at'] = now();
+            $validated['published_at'] = null;
+        } elseif ($validated['status'] === 'published') {
+            if (empty($validated['published_at'])) {
+                $validated['published_at'] = now();
+            }
+            if ($user->isAdmin()) {
+                $validated['approved_by'] = $user->id;
+                $validated['approved_at'] = now();
+            }
         }
 
         // Rich-text HTML sanitization
@@ -123,15 +173,23 @@ class BlogController
 
         $blog = Blog::create($validated);
 
+        $message = match ($blog->status) {
+            'pending_approval' => 'Article "' . $blog->title . '" submitted for administrator approval.',
+            'published' => 'Article "' . $blog->title . '" published successfully.',
+            default => 'Article "' . $blog->title . '" saved as draft.',
+        };
+
         return redirect()->route('admin.blogs.index')
-            ->with('success', 'Article "' . $blog->title . '" created successfully.');
+            ->with('success', $message);
     }
 
     /**
      * Show the form for editing the specified blog post.
      */
-    public function edit(Blog $blog): View
+    public function edit(Request $request, Blog $blog): View
     {
+        $this->authorizeBlogAccess($request, $blog);
+
         $categories = BlogCategory::orderBy('name')->get();
 
         return view('admin.blogs.edit', compact('blog', 'categories'));
@@ -142,12 +200,19 @@ class BlogController
      */
     public function update(Request $request, Blog $blog): RedirectResponse
     {
+        $this->authorizeBlogAccess($request, $blog);
+        $user = $request->user();
+
+        if ($user && $user->isBlogEditor() && $user->requiresBlogApproval() && $request->input('status') === 'published') {
+            abort(403, 'Administrator approval is required before you can publish articles.');
+        }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('blogs', 'slug')->ignore($blog->id)],
             'blog_category_id' => ['nullable', 'exists:blog_categories,id'],
             'author_name' => ['nullable', 'string', 'max:150'],
-            'status' => ['required', Rule::in(['draft', 'published', 'archived'])],
+            'status' => ['required', Rule::in($this->allowedStatusesFor($user))],
             'published_at' => ['nullable', 'date'],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'body' => ['required', 'string'],
@@ -168,9 +233,20 @@ class BlogController
                 : $baseSlug;
         }
 
-        // Publication date logic
-        if ($validated['status'] === 'published' && empty($validated['published_at'])) {
-            $validated['published_at'] = $blog->published_at ?? now();
+        // Publication / approval workflow date logic
+        if ($validated['status'] === 'pending_approval') {
+            $validated['submitted_at'] = now();
+            $validated['rejection_note'] = null;
+            $validated['published_at'] = null;
+        } elseif ($validated['status'] === 'published') {
+            if (empty($validated['published_at'])) {
+                $validated['published_at'] = $blog->published_at ?? now();
+            }
+            if ($user->isAdmin()) {
+                $validated['approved_by'] = $user->id;
+                $validated['approved_at'] = now();
+            }
+            $validated['rejection_note'] = null;
         }
 
         // Sanitize rich-text HTML
@@ -197,8 +273,10 @@ class BlogController
     /**
      * Remove the specified blog post.
      */
-    public function destroy(Blog $blog): RedirectResponse
+    public function destroy(Request $request, Blog $blog): RedirectResponse
     {
+        $this->authorizeBlogAccess($request, $blog);
+
         $title = $blog->title;
 
         // Safely delete image if not referenced elsewhere
@@ -295,17 +373,89 @@ class BlogController
     }
 
     /**
+     * Submit a draft article for administrator approval.
+     */
+    public function submitForApproval(Request $request, Blog $blog): RedirectResponse
+    {
+        $this->authorizeBlogAccess($request, $blog);
+
+        $blog->update([
+            'status' => 'pending_approval',
+            'submitted_at' => now(),
+            'rejection_note' => null,
+            'published_at' => null,
+        ]);
+
+        return back()->with('success', 'Article "' . $blog->title . '" has been submitted for administrator approval.');
+    }
+
+    /**
+     * Approve and publish a submitted article (Administrator only).
+     */
+    public function approve(Request $request, Blog $blog): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->isAdmin()) {
+            abort(403, 'Only administrators can approve and publish articles.');
+        }
+
+        $blog->update([
+            'status' => 'published',
+            'published_at' => $blog->published_at ?? now(),
+            'approved_by' => $user->id,
+            'approved_at' => now(),
+            'rejection_note' => null,
+        ]);
+
+        return back()->with('success', 'Article "' . $blog->title . '" approved and published successfully.');
+    }
+
+    /**
+     * Return a submitted article to draft with optional feedback (Administrator only).
+     */
+    public function reject(Request $request, Blog $blog): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user || ! $user->isAdmin()) {
+            abort(403, 'Only administrators can return submitted articles for revision.');
+        }
+
+        $validated = $request->validate([
+            'rejection_note' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $blog->update([
+            'status' => 'draft',
+            'rejection_note' => $validated['rejection_note'] ?? null,
+            'approved_by' => null,
+            'approved_at' => null,
+        ]);
+
+        return back()->with('success', 'Article "' . $blog->title . '" returned to draft for revision.');
+    }
+
+    /**
      * Toggle status between published and draft.
      */
-    public function toggleStatus(Blog $blog): RedirectResponse
+    public function toggleStatus(Request $request, Blog $blog): RedirectResponse
     {
+        $this->authorizeBlogAccess($request, $blog);
+        $user = $request->user();
+
         if ($blog->status === 'published') {
             $blog->update(['status' => 'draft']);
             $msg = 'Article "' . $blog->title . '" unpublished (moved to Draft).';
         } else {
+            if (! $user || ! $user->canPublishBlogsDirectly()) {
+                abort(403, 'Administrator approval is required before publishing this article.');
+            }
+
             $blog->update([
                 'status' => 'published',
                 'published_at' => $blog->published_at ?? now(),
+                'approved_by' => $user->isAdmin() ? $user->id : $blog->approved_by,
+                'approved_at' => $user->isAdmin() ? now() : $blog->approved_at,
+                'rejection_note' => null,
             ]);
             $msg = 'Article "' . $blog->title . '" published successfully.';
         }
@@ -314,10 +464,12 @@ class BlogController
     }
 
     /**
-     * Preview article for administrators.
+     * Preview article for administrators and article owners.
      */
-    public function preview(Blog $blog): View
+    public function preview(Request $request, Blog $blog): View
     {
+        $this->authorizeBlogAccess($request, $blog);
+
         $blog->load(['category', 'author']);
 
         $relatedPosts = Blog::where('id', '!=', $blog->id)

@@ -68,7 +68,7 @@ class SubjectController
 
         Subject::create($validated);
 
-        return redirect()->route('admin.subjects.index')->with('success', 'Subject created successfully.');
+        return redirect()->route('admin.subjects.index')->with('success', 'Unit created successfully.');
     }
 
     /**
@@ -97,7 +97,7 @@ class SubjectController
 
         $subject->update($validated);
 
-        return redirect()->route('admin.subjects.index')->with('success', 'Subject updated successfully.');
+        return redirect()->route('admin.subjects.index')->with('success', 'Unit updated successfully.');
     }
 
     /**
@@ -115,12 +115,12 @@ class SubjectController
 
             return redirect()->route('admin.subjects.index')->with(
                 'error',
-                'Cannot delete subject "' . $subject->name . '" because it contains dependent content (' . implode(', ', $counts) . '). Deactivate it instead.'
+                'Cannot delete unit "' . $subject->name . '" because it contains dependent content (' . implode(', ', $counts) . '). Deactivate it instead.'
             );
         }
 
         $subject->delete();
 
-        return redirect()->route('admin.subjects.index')->with('success', 'Subject deleted successfully.');
+        return redirect()->route('admin.subjects.index')->with('success', 'Unit deleted successfully.');
     }
 }

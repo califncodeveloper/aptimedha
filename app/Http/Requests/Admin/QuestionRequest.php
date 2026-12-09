@@ -111,19 +111,19 @@ class QuestionRequest extends FormRequest
             if ($categoryId && $subjectId) {
                 $subject = Subject::find($subjectId);
                 if ($subject && (int) $subject->category_id !== $categoryId) {
-                    $v->errors()->add('subject_id', 'The selected subject does not belong to the selected category.');
+                    $v->errors()->add('subject_id', 'The selected unit does not belong to the selected subject.');
                 }
             }
 
             if ($categoryId && $topicId) {
                 $topic = Topic::find($topicId);
                 if ($topic && (int) $topic->category_id !== $categoryId) {
-                    $v->errors()->add('topic_id', 'The selected topic does not belong to the selected category.');
+                    $v->errors()->add('topic_id', 'The selected topic does not belong to the selected subject.');
                 }
 
                 if ($subjectId && $topic) {
                     if ((int) $topic->subject_id !== $subjectId) {
-                        $v->errors()->add('topic_id', 'The selected topic does not belong to the selected subject.');
+                        $v->errors()->add('topic_id', 'The selected topic does not belong to the selected unit.');
                     }
                 }
             }
@@ -138,8 +138,8 @@ class QuestionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'category_id.required' => 'A parent category is required.',
-            'category_id.exists' => 'The selected category does not exist.',
+            'category_id.required' => 'A parent subject is required.',
+            'category_id.exists' => 'The selected subject does not exist.',
             'topic_id.required' => 'A leaf topic is required.',
             'topic_id.exists' => 'The selected topic does not exist.',
             'question_text.required' => 'The question text cannot be empty.',

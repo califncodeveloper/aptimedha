@@ -1,6 +1,6 @@
 <x-layouts.app>
-    <x-slot:title>All Categories & Subject Tracks | AptiMedha</x-slot:title>
-    <x-slot:metaDescription>Explore structured question categories covering arithmetic aptitude, logical reasoning, verbal ability, programming, engineering, and general knowledge on AptiMedha.</x-slot:metaDescription>
+    <x-slot:title>All Subjects & Unit Tracks | AptiMedha</x-slot:title>
+    <x-slot:metaDescription>Explore structured question subjects covering arithmetic aptitude, logical reasoning, verbal ability, programming, engineering, and general knowledge on AptiMedha.</x-slot:metaDescription>
     <x-slot:schema>{!! \App\Services\SchemaService::toJsonLd(\App\Services\SchemaService::forCategoriesIndex()) !!}</x-slot:schema>
 
     {{-- Category Hero with Subtle Background Pattern --}}
@@ -9,15 +9,15 @@
             <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
                 <a href="{{ url('/') }}" class="hover:text-[#153B70] transition-colors">Home</a>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-300"></i>
-                <span class="text-[#087F82]">Categories</span>
+                <span class="text-[#087F82]">Subjects</span>
             </nav>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-xs font-bold text-[#087F82] mb-3">
                 <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                 <span>Structured Learning Taxonomy</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#153B70] tracking-tight">Explore Question Categories</h1>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#153B70] tracking-tight">Explore Question Subjects</h1>
             <p class="mt-3 text-base sm:text-lg text-[#243247]/75 max-w-3xl leading-relaxed">
-                Browse our structured categories covering aptitude, logical reasoning, verbal ability, general knowledge, programming, and core engineering disciplines.
+                Browse our structured subjects covering aptitude, logical reasoning, verbal ability, general knowledge, programming, and core engineering disciplines.
             </p>
         </div>
     </div>
@@ -33,7 +33,7 @@
                                 <i data-lucide="{{ $category->icon ?: 'folder' }}" class="w-6 h-6"></i>
                             </div>
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-[#087F82] border border-teal-100">
-                                {{ $category->subjects->count() > 0 ? $category->subjects->count() . ' Subjects' : 'Direct Track' }}
+                                {{ $category->subjects->count() > 0 ? $category->subjects->count() . ' Units' : 'Direct Track' }}
                             </span>
                         </div>
 
@@ -50,7 +50,7 @@
                         {{-- Key Modules / Subjects Pill List --}}
                         @if($category->subjects && $category->subjects->isNotEmpty())
                             <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Featured Subjects</p>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Featured Units</p>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach($category->subjects->take(4) as $subject)
                                         <span class="inline-block text-xs font-medium text-[#243247]/80 bg-[#F7F9FC] border border-gray-200/80 px-2 py-0.5 rounded-md">
@@ -84,7 +84,7 @@
                 </div>
             @empty
                 <div class="col-span-full py-16 text-center text-gray-400">
-                    No active categories available at this moment.
+                    No active subjects available at this moment.
                 </div>
             @endforelse
         </div>

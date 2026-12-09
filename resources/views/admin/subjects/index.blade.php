@@ -1,6 +1,6 @@
 <x-layouts.admin>
-    <x-slot:title>Subject Management - AptiMedha Admin</x-slot:title>
-    <x-slot:header>Subject & Module Taxonomy</x-slot:header>
+    <x-slot:title>Unit Management - AptiMedha Admin</x-slot:title>
+    <x-slot:header>Unit & Module Taxonomy</x-slot:header>
 
     <div class="space-y-6">
         @if(session('success'))
@@ -17,12 +17,12 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h2 class="text-xl font-bold text-[#153B70]">Subjects & Modules ({{ $subjects->total() }})</h2>
-                <p class="text-xs text-gray-500">Intermediate level grouping between primary categories and leaf topics.</p>
+                <h2 class="text-xl font-bold text-[#153B70]">Units & Modules ({{ $subjects->total() }})</h2>
+                <p class="text-xs text-gray-500">Intermediate level grouping between primary subjects and leaf topics.</p>
             </div>
 
             <a href="{{ route('admin.subjects.create') }}" class="inline-flex items-center px-4 py-2 text-xs font-bold rounded-xl text-white bg-[#153B70] hover:bg-[#0e2a52] transition-colors shadow-xs">
-                <i data-lucide="plus" class="w-4 h-4 mr-1.5"></i> Add New Subject
+                <i data-lucide="plus" class="w-4 h-4 mr-1.5"></i> Add New Unit
             </a>
         </div>
 
@@ -34,13 +34,13 @@
                     <input type="text"
                            name="search"
                            value="{{ $search ?? '' }}"
-                           placeholder="Search subject name..."
+                           placeholder="Search unit name..."
                            class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
                 </div>
 
                 <div class="w-full sm:w-56">
                     <select name="category_id" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs sm:text-sm focus:border-[#087F82] focus:outline-none">
-                        <option value="">-- All Categories --</option>
+                        <option value="">-- All Subjects --</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->id }}" {{ ($categoryId ?? '') == $cat->id ? 'selected' : '' }}>
                                 {{ $cat->name }}
@@ -65,8 +65,8 @@
                     <thead class="bg-gray-50 text-gray-500 font-bold uppercase tracking-wider text-[11px] border-b border-gray-100">
                         <tr>
                             <th class="px-6 py-3.5">Order</th>
-                            <th class="px-6 py-3.5">Subject Name</th>
-                            <th class="px-6 py-3.5">Parent Category</th>
+                            <th class="px-6 py-3.5">Unit Name</th>
+                            <th class="px-6 py-3.5">Parent Subject</th>
                             <th class="px-6 py-3.5">URL Slug</th>
                             <th class="px-6 py-3.5">Leaf Topics</th>
                             <th class="px-6 py-3.5">MCQs</th>
@@ -96,13 +96,13 @@
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex items-center justify-end gap-2">
-                                        <a href="{{ route('admin.subjects.edit', $subj->id) }}" class="p-1.5 text-gray-500 hover:text-[#087F82] rounded-lg hover:bg-teal-50 transition-colors" title="Edit Subject">
+                                        <a href="{{ route('admin.subjects.edit', $subj->id) }}" class="p-1.5 text-gray-500 hover:text-[#087F82] rounded-lg hover:bg-teal-50 transition-colors" title="Edit Unit">
                                             <i data-lucide="edit-3" class="w-4 h-4"></i>
                                         </a>
-                                        <form action="{{ route('admin.subjects.destroy', $subj->id) }}" method="POST" onsubmit="return confirm(@js('Are you sure you want to delete subject \"' . $subj->name . '\"? Deletion will be rejected if child topics exist.'));" class="inline">
+                                        <form action="{{ route('admin.subjects.destroy', $subj->id) }}" method="POST" onsubmit="return confirm(@js('Are you sure you want to delete unit \"' . $subj->name . '\"? Deletion will be rejected if child topics exist.'));" class="inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Delete Subject">
+                                            <button type="submit" class="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Delete Unit">
                                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                                             </button>
                                         </form>
@@ -112,7 +112,7 @@
                         @empty
                             <tr>
                                 <td colspan="8" class="px-6 py-8 text-center text-gray-400">
-                                    No subjects found.
+                                    No units found.
                                 </td>
                             </tr>
                         @endforelse

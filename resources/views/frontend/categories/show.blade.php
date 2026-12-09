@@ -9,7 +9,7 @@
             <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">
                 <a href="{{ url('/') }}" class="hover:text-[#153B70] transition-colors">Home</a>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-300"></i>
-                <a href="{{ route('categories.index') }}" class="hover:text-[#153B70] transition-colors">Categories</a>
+                <a href="{{ route('categories.index') }}" class="hover:text-[#153B70] transition-colors">Subjects</a>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-300"></i>
                 <span class="text-[#087F82]">{{ $category->name }}</span>
             </nav>
@@ -23,7 +23,7 @@
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                             <h1 class="text-xl sm:text-3xl font-extrabold text-[#153B70] tracking-tight">{{ $category->name }}</h1>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#087F82]/10 text-[#087F82] border border-[#087F82]/20">
-                                {{ $category->subjects->count() > 0 ? $category->subjects->count() . ' Subjects' : 'Direct Track' }}
+                                {{ $category->subjects->count() > 0 ? $category->subjects->count() . ' Units' : 'Direct Track' }}
                             </span>
                         </div>
                         <p class="mt-1 text-xs sm:text-sm text-[#243247]/70 max-w-2xl leading-relaxed">
@@ -88,7 +88,7 @@
                                 </a>
                             @empty
                                 <div class="col-span-full py-4 text-center text-xs text-gray-400">
-                                    No chapters configured under this subject.
+                                    No chapters configured under this unit.
                                 </div>
                             @endforelse
                         </div>

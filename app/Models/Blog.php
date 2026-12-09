@@ -37,6 +37,10 @@ class Blog extends Model
         'featured_image_alt',
         'status',
         'published_at',
+        'submitted_at',
+        'approved_by',
+        'approved_at',
+        'rejection_note',
         'views_count',
         'meta_title',
         'meta_description',
@@ -49,6 +53,8 @@ class Blog extends Model
      */
     protected $casts = [
         'published_at' => 'datetime',
+        'submitted_at' => 'datetime',
+        'approved_at' => 'datetime',
         'views_count' => 'integer',
     ];
 
@@ -82,6 +88,14 @@ class Blog extends Model
     }
 
     /**
+     * Approving administrator relationship.
+     */
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    /**
      * Scope to published articles only.
      */
     public function scopePublished(Builder $query): Builder
@@ -99,6 +113,22 @@ class Blog extends Model
     public function scopeDraft(Builder $query): Builder
     {
         return $query->where('status', 'draft');
+    }
+
+    /**
+     * Scope to articles pending administrator approval.
+     */
+    public function scopePendingApproval(Builder $query): Builder
+    {
+        return $query->where('status', 'pending_approval');
+    }
+
+    /**
+     * Check if the post is pending administrator approval.
+     */
+    public function isPendingApproval(): bool
+    {
+        return $this->status === 'pending_approval';
     }
 
     /**

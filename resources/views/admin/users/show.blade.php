@@ -25,6 +25,11 @@
                     <div class="flex items-center gap-2 mt-2">
                         @if($user->isAdmin())
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">Administrator</span>
+                        @elseif($user->isBlogEditor())
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Blog Editor</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $user->requiresBlogApproval() ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-[#087F82]' }}">
+                                {{ $user->requiresBlogApproval() ? 'Approval Required' : 'Direct Publishing Enabled' }}
+                            </span>
                         @else
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#153B70]">Student / Learner</span>
                         @endif

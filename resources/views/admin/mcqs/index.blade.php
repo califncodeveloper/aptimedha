@@ -87,9 +87,9 @@
                 </div>
 
                 <div class="md:col-span-2">
-                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Category</label>
+                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Subject</label>
                     <select name="category_id" x-model="selectedCat" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs focus:border-[#087F82] focus:outline-none">
-                        <option value="">All Categories</option>
+                        <option value="">All Subjects</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->id }}" @selected($categoryId == $cat->id)>{{ $cat->name }}</option>
                         @endforeach
@@ -97,9 +97,9 @@
                 </div>
 
                 <div class="md:col-span-2">
-                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Subject</label>
+                    <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Unit</label>
                     <select name="subject_id" x-model="selectedSubj" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-xs focus:border-[#087F82] focus:outline-none">
-                        <option value="">All Subjects</option>
+                        <option value="">All Units</option>
                         <template x-for="subj in filteredSubjects" :key="subj.id">
                             <option :value="subj.id" x-text="subj.name" :selected="subj.id == '{{ $subjectId }}'"></option>
                         </template>

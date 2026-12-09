@@ -236,7 +236,7 @@
                 <i data-lucide="code-2" class="w-4 h-4 mr-2.5 text-gray-400"></i> Programming
             </a>
             <a @click="mobileMenu = false" href="{{ route('categories.index') }}" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('categories.index') ? 'text-[#087F82] bg-teal-50' : 'text-[#243247] hover:bg-[#F7F9FC]' }}">
-                <i data-lucide="layers" class="w-4 h-4 mr-2.5 text-gray-400"></i> All Categories
+                <i data-lucide="layers" class="w-4 h-4 mr-2.5 text-gray-400"></i> All Subjects
             </a>
             <a @click="mobileMenu = false" href="{{ route('mcq.index') }}" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('mcq.*') ? 'text-[#087F82] bg-teal-50' : 'text-[#243247] hover:bg-[#F7F9FC]' }}">
                 <i data-lucide="help-circle" class="w-4 h-4 mr-2.5 text-gray-400"></i> MCQ Practice
@@ -430,7 +430,7 @@
                         <li><a href="{{ route('placement.index') }}#resume-guide" class="text-white/70 hover:text-white transition-colors">Resume Guide</a></li>
                         <li><a href="{{ route('blog.index') }}" class="text-white/70 hover:text-white transition-colors">Articles & Tips</a></li>
                         <li><a href="{{ route('current-affairs.index') }}" class="text-white/70 hover:text-white transition-colors">Monthly Current Affairs</a></li>
-                        <li><a href="{{ route('categories.index') }}" class="text-white/70 hover:text-white transition-colors">Explore All Categories</a></li>
+                        <li><a href="{{ route('categories.index') }}" class="text-white/70 hover:text-white transition-colors">Explore All Subjects</a></li>
                     </ul>
                 </div>
 

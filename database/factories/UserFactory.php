@@ -27,10 +27,12 @@ class UserFactory extends Factory
     public function newModel(array $attributes = [])
     {
         $role = $attributes['role'] ?? UserRole::User;
-        unset($attributes['role']);
+        $requiresApproval = $attributes['requires_blog_approval'] ?? true;
+        unset($attributes['role'], $attributes['requires_blog_approval']);
 
         $user = parent::newModel($attributes);
         $user->role = $role instanceof UserRole ? $role : UserRole::from($role);
+        $user->requires_blog_approval = (bool) $requiresApproval;
 
         return $user;
     }
@@ -70,6 +72,18 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'role' => UserRole::Admin,
+            'requires_blog_approval' => false,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a blog editor.
+     */
+    public function blogEditor(bool $requiresApproval = true): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::BlogEditor,
+            'requires_blog_approval' => $requiresApproval,
         ]);
     }
 }

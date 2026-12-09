@@ -31,6 +31,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
+            'requires_blog_approval' => 'boolean',
         ];
     }
 
@@ -48,6 +49,50 @@ class User extends Authenticatable
     public function getIsAdminAttribute(): bool
     {
         return $this->isAdmin();
+    }
+
+    /**
+     * Check if the user has blog editor role.
+     */
+    public function isBlogEditor(): bool
+    {
+        return $this->role === UserRole::BlogEditor;
+    }
+
+    /**
+     * Accessor for isBlogEditor attribute.
+     */
+    public function getIsBlogEditorAttribute(): bool
+    {
+        return $this->isBlogEditor();
+    }
+
+    /**
+     * Check if the user can access Blog Management (Admin or Blog Editor).
+     */
+    public function canManageBlogs(): bool
+    {
+        return $this->isAdmin() || $this->isBlogEditor();
+    }
+
+    /**
+     * Check if this blog editor requires administrator approval before publishing.
+     */
+    public function requiresBlogApproval(): bool
+    {
+        if ($this->isAdmin()) {
+            return false;
+        }
+
+        return $this->requires_blog_approval ?? true;
+    }
+
+    /**
+     * Check if this user can publish blog articles directly without approval.
+     */
+    public function canPublishBlogsDirectly(): bool
+    {
+        return $this->isAdmin() || ($this->isBlogEditor() && ! $this->requiresBlogApproval());
     }
 
     /**

@@ -79,9 +79,13 @@ class LoginController
 
         $user = Auth::user();
 
-        // Admin redirect vs Standard User redirect
+        // Admin / Blog Editor / Standard User redirect
         if ($user && $user->role === UserRole::Admin) {
             return redirect()->intended(route('admin.dashboard'));
+        }
+
+        if ($user && $user->role === UserRole::BlogEditor) {
+            return redirect()->intended(route('admin.blogs.index'));
         }
 
         return redirect()->intended(route('user.dashboard'));
@@ -426,6 +430,10 @@ class LoginController
 
         if ($user->role === UserRole::Admin) {
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome, '.$user->name.'!');
+        }
+
+        if ($user->role === UserRole::BlogEditor) {
+            return redirect()->intended(route('admin.blogs.index'))->with('success', 'Welcome, '.$user->name.'!');
         }
 
         return redirect()->intended(route('user.dashboard'))->with('success', 'Welcome, '.$user->name.'!');
