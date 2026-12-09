@@ -180,7 +180,8 @@ class McqImportValidator
         // 5. Question Number Validation & Duplicate Detection
         $questionNumber = null;
         if ($questionNumRaw !== '') {
-            if (!ctype_digit($questionNumRaw) || (int) $questionNumRaw < 1) {
+            // Excel/Sheets store whole numbers as floats, so accept "4.0" as 4 but still reject "4.5".
+            if (!preg_match('/^\d+(\.0+)?$/', $questionNumRaw) || (int) $questionNumRaw < 1) {
                 $errors[] = "Question number must be a positive integer. Received '{$questionNumRaw}'.";
             } else {
                 $questionNumber = (int) $questionNumRaw;

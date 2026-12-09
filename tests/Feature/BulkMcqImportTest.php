@@ -264,6 +264,23 @@ class BulkMcqImportTest extends TestCase
     /**
      * Test 7: Valid Excel import workflow with actual client workbook.
      */
+    public function test_float_formatted_question_numbers_from_excel_are_accepted(): void
+    {
+        $row = ['Arithmetic Aptitude', 'Number System', '', 'Q', '1', '2', '3', '4', 'A', ''];
+        $rows = [];
+        foreach (['4.0' => 'Float question?', '7.00' => 'Double zero question?', '4.5' => 'Fraction question?'] as $num => $text) {
+            $rows[] = array_replace($row, [2 => $num, 3 => $text]);
+        }
+
+        $response = $this->actingAs($this->admin)
+            ->post(route('admin.mcqs.import'), ['file' => $this->createCsvUpload($this->getCanonicalHeaders(), $rows)]);
+
+        $response->assertOk();
+        $this->assertEquals(2, $response->viewData('summary')['valid_count']);
+        $this->assertEquals(1, $response->viewData('summary')['invalid_count']);
+        $response->assertSee("Question number must be a positive integer. Received &#039;4.5&#039;.", false);
+    }
+
     public function test_valid_excel_import_workflow_with_client_workbook(): void
     {
         $workbookPath = base_path('client_docs/Placement_All_Topics_2_Sample_MCQs.xlsx');
