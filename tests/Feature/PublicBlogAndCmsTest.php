@@ -271,5 +271,23 @@ class PublicBlogAndCmsTest extends TestCase
             'content' => '<p>Hack</p>',
         ])->assertForbidden();
     }
-}
 
+    public function test_published_article_shows_read_aloud_player_once(): void
+    {
+        $admin = User::factory()->admin()->create();
+        Blog::create([
+            'author_id' => $admin->id,
+            'title' => 'Listenable Article',
+            'slug' => 'listenable-article',
+            'body' => '<p>Body text.</p>',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $html = $this->get(route('blog.show', 'listenable-article'))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'window.readAloudPlayer = function'));
+        $this->assertStringContainsString('Read Aloud', $html);
+        $this->assertStringContainsString('data-read-aloud class="blog-article-content', $html);
+    }
+}

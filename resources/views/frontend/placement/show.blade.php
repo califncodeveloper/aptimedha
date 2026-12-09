@@ -47,12 +47,12 @@
                     @endif
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#153B70] tracking-tight leading-tight">
+                <h1 data-read-aloud class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#153B70] tracking-tight leading-tight">
                     {{ $guide->title }}
                 </h1>
 
                 @if($guide->excerpt)
-                    <p class="text-base sm:text-lg text-[#243247]/85 leading-relaxed font-normal">
+                    <p data-read-aloud class="text-base sm:text-lg text-[#243247]/85 leading-relaxed font-normal">
                         {{ $guide->excerpt }}
                     </p>
                 @endif
@@ -85,9 +85,11 @@
                 @endif
             </header>
 
+            <x-read-aloud />
+
             {{-- Main Guide Body --}}
             <article class="bg-white rounded-2xl border border-gray-200/90 shadow-2xs p-6 sm:p-10 text-[#243247]">
-                <div class="blog-article-content prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4
+                <div data-read-aloud class="blog-article-content prose max-w-none text-sm sm:text-base leading-relaxed text-[#243247] space-y-4
                             prose-headings:text-[#153B70] prose-headings:font-black
                             prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-3
                             prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-2

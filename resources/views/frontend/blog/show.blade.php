@@ -44,12 +44,12 @@
                 </a>
             @endif
 
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#153B70] tracking-tight leading-tight break-words">
+            <h1 data-read-aloud class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#153B70] tracking-tight leading-tight break-words">
                 {{ $post->title }}
             </h1>
 
             @if($post->excerpt)
-                <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed font-medium">
+                <p data-read-aloud class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed font-medium">
                     {{ $post->excerpt }}
                 </p>
             @endif
@@ -82,6 +82,8 @@
 
     {{-- Main Article Content Container --}}
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <x-read-aloud class="mb-8" />
+
         @if($post->featured_image_url)
             <div class="mb-10 rounded-2xl overflow-hidden border border-gray-200 shadow-xs">
                 <img src="{{ $post->featured_image_url }}" alt="{{ $post->featured_image_alt ?: $post->title }}" class="w-full max-h-[460px] object-cover">
@@ -100,7 +102,7 @@
             );
         @endphp
         <article class="bg-white rounded-2xl border border-gray-200/90 shadow-2xs p-4 sm:p-10 text-[#243247] leading-relaxed space-y-5 text-sm sm:text-base overflow-hidden break-words">
-            <div class="blog-article-content prose max-w-none text-[#243247] prose-headings:text-[#153B70] prose-headings:font-black prose-h2:text-2xl prose-h3:text-xl prose-a:text-[#087F82] prose-a:font-semibold prose-strong:text-[#153B70] prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[#153B70] prose-blockquote:border-l-4 prose-blockquote:border-[#087F82] prose-blockquote:bg-gray-50 prose-blockquote:p-4 prose-blockquote:rounded-r-lg">
+            <div data-read-aloud class="blog-article-content prose max-w-none text-[#243247] prose-headings:text-[#153B70] prose-headings:font-black prose-h2:text-2xl prose-h3:text-xl prose-a:text-[#087F82] prose-a:font-semibold prose-strong:text-[#153B70] prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[#153B70] prose-blockquote:border-l-4 prose-blockquote:border-[#087F82] prose-blockquote:bg-gray-50 prose-blockquote:p-4 prose-blockquote:rounded-r-lg">
                 {!! $renderedBlogContent !!}
             </div>
         </article>

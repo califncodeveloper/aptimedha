@@ -488,4 +488,23 @@ class PlacementCmsTest extends TestCase
         $this->assertEquals('https://res.cloudinary.com/demo/image/upload/v1/aptimedha/placement/featured/hero_mock.png', $guide->featured_image);
         $this->assertEquals('https://res.cloudinary.com/demo/raw/upload/v1/aptimedha/placement/downloads/resume_template_mock.docx', $guide->downloadable_asset);
     }
+
+    public function test_placement_guide_page_has_bordered_tables_and_read_aloud(): void
+    {
+        PlacementGuide::create([
+            'title' => 'Salary Table Guide',
+            'slug' => 'salary-table-guide',
+            'category' => 'general',
+            'content' => '<p>Intro.</p><table><tr><th>Role</th><th>CTC</th></tr><tr><td>SDE</td><td>12 LPA</td></tr></table>',
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $html = $this->get(route('placement.show', 'salary-table-guide'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('<div class="blog-table-container overflow-x-auto"><table>', $html);
+        $this->assertSame(1, substr_count($html, 'blog-table-container overflow-x-auto'));
+        $this->assertStringContainsString('x-data="readAloudPlayer()"', $html);
+        $this->assertStringContainsString('data-read-aloud class="blog-article-content', $html);
+    }
 }
