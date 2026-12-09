@@ -53,6 +53,7 @@ use App\Http\Controllers\Admin\CloudinaryTestController;
 
 Route::get('/', HomeController::class)->name('home');
 
+Route::get('/search', [FrontendCategoryController::class, 'search'])->name('search')->middleware('throttle:60,1');
 Route::get('/categories', [FrontendCategoryController::class, 'index'])->name('categories.index');
 Route::get('/categories/{category}', [FrontendCategoryController::class, 'show'])->name('categories.show');
 Route::get('/categories/{category}/{topic}', [FrontendMcqController::class, 'topicPractice'])->name('categories.topics.show');

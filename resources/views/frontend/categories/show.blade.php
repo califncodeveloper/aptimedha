@@ -64,7 +64,7 @@
         {{-- Subjects & Topics List --}}
         <div class="space-y-8">
             @foreach($category->subjects as $subject)
-                <div class="bg-white rounded-2xl border border-gray-200/90 shadow-xs overflow-hidden">
+                <div id="unit-{{ $subject->slug }}" class="scroll-mt-24 bg-white rounded-2xl border border-gray-200/90 shadow-xs overflow-hidden">
                     <div class="bg-gradient-to-r from-gray-50 to-white px-6 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <span class="w-2.5 h-2.5 rounded-full bg-[#087F82]"></span>

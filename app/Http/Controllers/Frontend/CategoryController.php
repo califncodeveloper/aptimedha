@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Models\Category;
+use App\Models\Subject;
+use App\Models\Topic;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -63,5 +67,49 @@ class CategoryController
             ->firstOrFail();
 
         return view('frontend.categories.show', ['category' => $cat]);
+    }
+
+    /**
+     * Site search across active subjects (categories), units (subjects) and topics.
+     * JSON for the live header search; a redirect to the best match for plain form submits.
+     */
+    public function search(Request $request): JsonResponse|RedirectResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+        $words = array_slice(array_filter(preg_split('/\s+/', mb_substr($q, 0, 100))), 0, 6);
+
+        // Every word must appear in the name, so "profit loss" finds "Profit and Loss".
+        $matchName = function ($query) use ($words) {
+            foreach ($words as $word) {
+                $query->where('name', 'like', '%' . addcslashes($word, '%_\\') . '%');
+            }
+        };
+        $activeCategory = fn ($c) => $c->active();
+
+        $results = collect();
+
+        if ($words) {
+            $results = $results->concat(Category::active()->where($matchName)->ordered()->take(5)->get()
+                ->map(fn ($c) => ['type' => 'Subject', 'name' => $c->name, 'context' => 'All units & topics', 'url' => route('categories.show', $c->slug)]));
+
+            $results = $results->concat(Subject::active()->where($matchName)->whereHas('category', $activeCategory)->with('category')->ordered()->take(5)->get()
+                ->map(fn ($s) => ['type' => 'Unit', 'name' => $s->name, 'context' => $s->category->name, 'url' => route('categories.show', $s->category->slug) . '#unit-' . $s->slug]));
+
+            $results = $results->concat(Topic::active()->where($matchName)->whereHas('category', $activeCategory)
+                ->where(fn ($t) => $t->whereNull('subject_id')->orWhereHas('subject', fn ($s) => $s->active()))
+                ->with('category')->ordered()->take(10)->get()
+                ->map(fn ($t) => ['type' => 'Topic', 'name' => $t->name, 'context' => $t->category->name, 'url' => route('categories.topics.show', [$t->category->slug, $t->slug])]));
+        }
+
+        if ($request->wantsJson()) {
+            return response()->json(['results' => $results->values()]);
+        }
+
+        // Prefer an exact topic name, then the first match of any kind.
+        $best = $results->first(fn ($r) => $r['type'] === 'Topic' && strcasecmp($r['name'], $q) === 0) ?? $results->first();
+
+        return $best
+            ? redirect()->to($best['url'])
+            : redirect()->route('categories.index')->with('error', $q === '' ? 'Please enter a subject, unit or topic to search.' : "No subjects, units or topics match \"{$q}\".");
     }
 }

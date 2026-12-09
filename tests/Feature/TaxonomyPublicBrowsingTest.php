@@ -190,4 +190,24 @@ class TaxonomyPublicBrowsingTest extends TestCase
         $response->assertSee('Programming Track');
         $response->assertSee('Python Basics');
     }
+
+    public function test_search_finds_subjects_units_and_topics_and_hides_inactive(): void
+    {
+        $cat = Category::create(['name' => 'Arithmetic Aptitude', 'slug' => 'arithmetic-aptitude', 'is_active' => true]);
+        $unit = Subject::create(['category_id' => $cat->id, 'name' => 'Commercial Maths', 'slug' => 'commercial-maths', 'is_active' => true]);
+        Topic::create(['category_id' => $cat->id, 'subject_id' => $unit->id, 'name' => 'Profit and Loss', 'slug' => 'profit-and-loss', 'is_active' => true]);
+        Topic::create(['category_id' => $cat->id, 'subject_id' => $unit->id, 'name' => 'Hidden Profit Topic', 'slug' => 'hidden-profit', 'is_active' => false]);
+
+        $names = fn (string $q) => collect($this->getJson(route('search', ['q' => $q]))->assertOk()->json('results'))->pluck('name')->all();
+
+        $this->assertSame(['Profit and Loss'], $names('profit loss'));
+        $this->assertSame(['Arithmetic Aptitude'], $names('arithmetic'));
+        $this->assertSame(['Commercial Maths'], $names('commercial'));
+        $this->assertSame([], $names('nothing-matches'));
+
+        // Plain form submit redirects to the best match.
+        $this->get(route('search', ['q' => 'Profit and Loss']))
+            ->assertRedirect(route('categories.topics.show', ['arithmetic-aptitude', 'profit-and-loss']));
+        $this->get(route('search', ['q' => 'zzz']))->assertRedirect(route('categories.index'));
+    }
 }

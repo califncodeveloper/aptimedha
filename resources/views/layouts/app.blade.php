@@ -301,17 +301,47 @@
              x-transition:leave-start="opacity-100 scale-100"
              x-transition:leave-end="opacity-0 scale-95"
              class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl ring-1 ring-black/5 overflow-hidden flex flex-col max-h-[85vh]"
-             x-data="{ query: '' }">
+             x-data="{
+                 query: '', results: [], loading: false, timer: null,
+                 lookup() {
+                     clearTimeout(this.timer);
+                     const q = this.query.trim();
+                     if (q.length < 2) { this.results = []; this.loading = false; return; }
+                     this.loading = true;
+                     this.timer = setTimeout(() => {
+                         fetch('{{ route('search') }}?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+                             .then(r => r.ok ? r.json() : { results: [] })
+                             .then(d => { if (q === this.query.trim()) { this.results = d.results; this.loading = false; } })
+                             .catch(() => { this.loading = false; });
+                     }, 200);
+                 }
+             }">
             <div class="flex items-center px-4 border-b border-gray-200 flex-shrink-0">
                 <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
                 <input type="text"
                        x-model="query"
-                       placeholder="Search subjects, topics (e.g. Percentages, Python)..."
+                       @input="lookup()"
+                       @keydown.enter.prevent="window.location = results.length ? results[0].url : '{{ route('search') }}?q=' + encodeURIComponent(query)"
+                       aria-label="Search subjects, units and topics"
+                       placeholder="Search subjects, units, topics (e.g. Percentages, Python)..."
                        class="w-full border-0 py-3.5 sm:py-4 pl-3 pr-4 text-[#243247] placeholder-gray-400 focus:outline-none focus:ring-0 text-base sm:text-sm">
                 <button @click="searchOpen = false" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 px-2 py-1 rounded">ESC</button>
             </div>
 
-            <div class="p-4 overflow-y-auto scrollbar-thin">
+            <div class="p-4 overflow-y-auto scrollbar-thin" x-show="query.trim().length >= 2">
+                <p class="text-xs text-gray-400 py-2" x-show="loading">Searching...</p>
+                <p class="text-sm text-gray-500 py-2" x-show="!loading && results.length === 0">No subjects, units or topics found.</p>
+                <div class="space-y-1">
+                    <template x-for="r in results" :key="r.url">
+                        <a :href="r.url" @click="searchOpen = false" class="flex items-center justify-between gap-3 p-2.5 rounded-lg hover:bg-teal-50 group">
+                            <span class="text-sm font-medium text-[#243247] group-hover:text-[#087F82]" x-text="r.name"></span>
+                            <span class="text-xs text-gray-400 text-right"><span class="font-semibold text-[#087F82]" x-text="r.type"></span> &middot; <span x-text="r.context"></span></span>
+                        </a>
+                    </template>
+                </div>
+            </div>
+
+            <div class="p-4 overflow-y-auto scrollbar-thin" x-show="query.trim().length < 2">
                 <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Popular Practice Topics</p>
                 <div class="space-y-1">
                     <a @click="searchOpen = false" href="{{ route('mcq.index', ['topic' => 'percentages']) }}" class="flex items-center justify-between p-2.5 rounded-lg hover:bg-teal-50 group">

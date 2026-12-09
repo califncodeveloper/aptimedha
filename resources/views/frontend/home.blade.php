@@ -41,12 +41,12 @@
 
                     {{-- 3. Smart Search Bar & Trending Topics --}}
                     <div data-motion="fade-up" data-motion-delay="0.26" class="pt-1 max-w-xl" x-data="{ heroSearch: '' }">
-                        <form action="{{ route('mcq.index') }}" method="GET" class="relative flex items-center group">
+                        <form action="{{ route('search') }}" method="GET" class="relative flex items-center group">
                             <div class="absolute left-3.5 sm:left-4 pointer-events-none text-gray-400 group-focus-within:text-[#087F82] transition-colors">
                                 <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                             </div>
                             <input type="text"
-                                   name="topic"
+                                   name="q"
                                    x-model="heroSearch"
                                    placeholder="Search Percentages, Python, Number Series..."
                                    class="w-full pl-10 sm:pl-12 pr-24 sm:pr-32 py-3 sm:py-4 bg-white rounded-2xl border border-gray-200/90 shadow-xs text-xs sm:text-base text-[#243247] placeholder-gray-400 focus:outline-none focus:border-[#087F82] focus:ring-4 focus:ring-[#087F82]/15 transition-all">
